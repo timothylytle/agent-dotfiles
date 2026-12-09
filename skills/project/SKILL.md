@@ -76,10 +76,16 @@ No mode given or not recognized: list the four and ask. There are no other modes
 1. Check the branch. A topic is a subtask starting `Research:`. It's pending when no file matches `research/<subtask-id>-*.md`. None pending: say so and stop, with no log line.
 2. Log the start line naming the pending topics.
 3. For each pending topic:
-   1. **Research.** Dispatch a subagent: one that searches the web for outside facts, one that reads code for this repo, `general-purpose` when unsure or when those don't exist. Give it the question, the `scope.md` text, the writing and diagram rules above, and this output format: Objective; Findings, each with its source and a confidence of high, medium or low; Recommendations; Risks and gaps; Diagram; Sources.
-   2. **Check.** Dispatch a fresh `general-purpose` subagent with the question and the report verbatim, not your opinion of it. It verifies each claim against its source, flags unsupported or overstated claims and a missing diagram, and returns what it changed or rejected.
+   1. **Research.** Dispatch a subagent: one that searches the web for outside facts, one that reads code for this repo, `general-purpose` when unsure or when those don't exist. Give it the question, the `scope.md` text, the writing and diagram rules above, the egress rules below verbatim, and this output format: Objective; Findings, each with its source and a confidence of high, medium or low; Recommendations; Risks and gaps; Diagram; Sources.
+   2. **Check.** Dispatch a fresh `general-purpose` subagent with the question, the report verbatim (not your opinion of it) and the egress rules below verbatim. It verifies each claim against its source, flags unsupported or overstated claims and a missing diagram, and returns what it changed or rejected.
    3. Fix what the check found, then write the report to `research/<subtask-id>-<slug>.md`, headed `# Research: <question> (subtask #<subtask-id>)`.
 4. Log the completion line: topics researched, one-line headline. Next: `/project review <id>`.
+
+**Egress rules.** Both the research and the check subagent follow these. Pass them in each prompt word for word:
+
+- Search queries hold generic topic words only. Never put `Scope` text verbatim, customer names, internal hostnames, key material or code in a query.
+- Fetch only `https://` URLs.
+- Use only the web search and web fetch tools. No `curl`, `wget`, browser tools or connector (MCP) tools.
 
 ## review
 
