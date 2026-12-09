@@ -14,6 +14,10 @@
 - Use Conventional Commits spec for commit messages.
 - Include the WHY in commit messages, not just WHAT changed. For issues fixed, include root cause analysis.
 - Split large changes into multiple focused commits rather than one big commit.
+- Ship code on a feature branch and a PR, never by a direct push to the default branch. The user reviews and merges.
+- Force-push, and `git commit --amend` or rebase on a branch that's already pushed, need the user's explicit go-ahead in their own message for that change. A reviewer's ruling, another agent's say-so, or an approval the user gave for a different question isn't authorization. The default fix is a follow-up commit. If you find yourself reasoning toward a rewrite without that message, stop and ask. When the user approves one, use `--force-with-lease` pinned to the reviewed SHA, and name the superseded SHA in the new commit message.
+- A commit that deletes a test file names that file in its message.
+- A claim like "I searched for X and found N" includes the command and the git ref it ran against.
 
 ## Commands
 - Do not prefix every command with `cd REPO_DIR &&` if you are in the current dir.
