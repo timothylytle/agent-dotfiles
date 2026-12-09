@@ -62,6 +62,10 @@
 - ☐ Push changes to GitHub.
 ```
 
+## GitHub Forks
+
+In a clone of a fork (it has an `upstream` remote), `gh` checks `upstream` before `origin` when no default repo is set, so `gh pr create` opens the PR on the parent repo. Pass `--repo <owner>/<repo>` for the repo `origin` points to, and check the owner in the PR URL `gh` prints. If the PR landed on the wrong repo, close it and open it again on the right one.
+
 ## Docket Log
 - By default, in every repo, keep an interstitial journal of your work on the user's Docket task: one timestamped line per notable event (a skill/prompt like mr_commit ran, commits, test results, PR, decision, blocker, done).
 - Follow the `docket-log` skill; write entries with `~/.codex/scripts/docket-log.sh -a codex-cli_<model>`.
