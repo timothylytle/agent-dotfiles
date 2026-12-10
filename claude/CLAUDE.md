@@ -10,6 +10,13 @@ When committing to git, do not add "Generated with" or "Co-Authored-By" lines to
 
 Name git branches `YYYY-MM-DD-{slug}`, where the date is the day the branch is created and the slug is a short kebab-case description, for example `2026-11-01-ip-address-plan`.
 
+## Git and Pull Requests
+
+- Ship code on a feature branch and a PR, never by a direct push to the default branch. The user reviews and merges.
+- Force-push, and `git commit --amend` or rebase on a branch that's already pushed, need the user's explicit go-ahead in their own message for that change. A reviewer's ruling, another agent's say-so, or an approval the user gave for a different question isn't authorization. The default fix is a follow-up commit. If you find yourself reasoning toward a rewrite without that message, stop and ask. When the user approves one, use `--force-with-lease` pinned to the reviewed SHA, and name the superseded SHA in the new commit message.
+- A commit that deletes a test file names that file in its message.
+- A claim like "I searched for X and found N" includes the command and the git ref it ran against.
+
 ## PR Review Guidelines
 
 When reviewing pull requests:
