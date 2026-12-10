@@ -6,6 +6,7 @@ skills/cmux-*
 # cmux-browser is vendored with local egress limits (Docket #3432); the installer skips it
 !skills/cmux-browser/
 # docket is vendored so `docket skill install --force` shows up as a diff to review (Docket #3434)
+
 # show-me skill install writes here through the ~/.claude/skills and ~/.agents/skills symlinks
 skills/show-me/
 # Skills synced by Claude Code from the claude.ai account
