@@ -1,0 +1,806 @@
+2026-12-09T06:00:00Z INFO  [main] CallVault recorder 8.2.0 starting on rec-01
+2026-12-09T06:00:01Z INFO  [config] loaded /etc/callvault/recorder.conf
+2026-12-09T06:00:02Z INFO  [license] loaded /etc/callvault/license.key seats=120 expires=2027-09-30
+2026-12-09T06:00:03Z INFO  [sip] listening on 0.0.0.0:5060 trusted peers: sbc-a, sbc-b
+2026-12-09T06:02:21Z INFO  [sip] INVITE call=70313 from=sbc-b ext=4158 media=10.20.0.12:24930
+2026-12-09T06:02:21Z INFO  [call] call=70313 recording started port=24930
+2026-12-09T06:04:18Z INFO  [sip] INVITE call=70288 from=sbc-b ext=4176 media=10.20.0.12:28842
+2026-12-09T06:04:18Z INFO  [call] call=70288 recording started port=28842
+2026-12-09T06:04:28Z INFO  [sip] INVITE call=70377 from=sbc-b ext=4124 media=10.20.0.12:27058
+2026-12-09T06:04:28Z INFO  [call] call=70377 recording started port=27058
+2026-12-09T06:04:54Z INFO  [sip] INVITE call=70100 from=sbc-b ext=4127 media=10.20.0.12:25446
+2026-12-09T06:04:54Z INFO  [call] call=70100 recording started port=25446
+2026-12-09T06:04:55Z WARN  [sip] SIP retransmission call=70100 attempt=2
+2026-12-09T06:05:12Z INFO  [sip] INVITE call=70197 from=sbc-b ext=4162 media=10.20.0.12:27454
+2026-12-09T06:05:12Z INFO  [call] call=70197 recording started port=27454
+2026-12-09T06:06:15Z INFO  [sip] INVITE call=70041 from=sbc-b ext=4149 media=10.20.0.12:29406
+2026-12-09T06:06:15Z INFO  [call] call=70041 recording started port=29406
+2026-12-09T06:10:53Z INFO  [sip] INVITE call=70179 from=sbc-a ext=4155 media=10.20.0.11:24592
+2026-12-09T06:10:53Z INFO  [call] call=70179 recording started port=24592
+2026-12-09T06:11:04Z INFO  [sip] BYE call=70313
+2026-12-09T06:11:04Z INFO  [call] call=70313 recording stopped reason=bye duration=523s
+2026-12-09T06:12:10Z INFO  [sip] INVITE call=70083 from=sbc-a ext=4117 media=10.20.0.11:26286
+2026-12-09T06:12:10Z INFO  [call] call=70083 recording started port=26286
+2026-12-09T06:12:50Z INFO  [sip] INVITE call=70341 from=sbc-b ext=4162 media=10.20.0.12:21252
+2026-12-09T06:12:50Z INFO  [call] call=70341 recording started port=21252
+2026-12-09T06:14:06Z INFO  [sip] BYE call=70377
+2026-12-09T06:14:06Z INFO  [call] call=70377 recording stopped reason=bye duration=578s
+2026-12-09T06:15:00Z WARN  [storage] /var/callvault/recordings at 83% (warn threshold 80%)
+2026-12-09T06:16:28Z INFO  [sip] INVITE call=70294 from=sbc-b ext=4169 media=10.20.0.12:20970
+2026-12-09T06:16:28Z INFO  [call] call=70294 recording started port=20970
+2026-12-09T06:17:23Z INFO  [sip] INVITE call=70435 from=sbc-b ext=4123 media=10.20.0.12:23246
+2026-12-09T06:17:23Z INFO  [call] call=70435 recording started port=23246
+2026-12-09T06:17:36Z INFO  [sip] INVITE call=70065 from=sbc-b ext=4180 media=10.20.0.12:28522
+2026-12-09T06:17:36Z INFO  [call] call=70065 recording started port=28522
+2026-12-09T06:18:57Z INFO  [sip] BYE call=70041
+2026-12-09T06:18:57Z INFO  [call] call=70041 recording stopped reason=bye duration=762s
+2026-12-09T06:18:58Z INFO  [sip] INVITE call=70019 from=sbc-a ext=4136 media=10.20.0.11:20428
+2026-12-09T06:18:58Z INFO  [call] call=70019 recording started port=20428
+2026-12-09T06:19:59Z INFO  [sip] INVITE call=70325 from=sbc-a ext=4116 media=10.20.0.11:26108
+2026-12-09T06:19:59Z INFO  [call] call=70325 recording started port=26108
+2026-12-09T06:20:04Z INFO  [sip] INVITE call=70403 from=sbc-a ext=4157 media=10.20.0.11:26936
+2026-12-09T06:20:04Z INFO  [call] call=70403 recording started port=26936
+2026-12-09T06:20:05Z WARN  [sip] SIP retransmission call=70403 attempt=2
+2026-12-09T06:20:10Z INFO  [sip] INVITE call=70301 from=sbc-b ext=4111 media=10.20.0.12:27414
+2026-12-09T06:20:10Z INFO  [call] call=70301 recording started port=27414
+2026-12-09T06:20:26Z INFO  [sip] BYE call=70341
+2026-12-09T06:20:26Z INFO  [call] call=70341 recording stopped reason=bye duration=456s
+2026-12-09T06:20:33Z INFO  [sip] BYE call=70065
+2026-12-09T06:20:33Z INFO  [call] call=70065 recording stopped reason=bye duration=177s
+2026-12-09T06:21:25Z INFO  [sip] INVITE call=70317 from=sbc-a ext=4114 media=10.20.0.11:29674
+2026-12-09T06:21:25Z INFO  [call] call=70317 recording started port=29674
+2026-12-09T06:21:26Z WARN  [sip] SIP retransmission call=70317 attempt=2
+2026-12-09T06:21:35Z INFO  [sip] BYE call=70019
+2026-12-09T06:21:35Z INFO  [call] call=70019 recording stopped reason=bye duration=157s
+2026-12-09T06:21:42Z INFO  [sip] INVITE call=70385 from=sbc-b ext=4177 media=10.20.0.12:29580
+2026-12-09T06:21:42Z INFO  [call] call=70385 recording started port=29580
+2026-12-09T06:22:41Z INFO  [sip] INVITE call=70271 from=sbc-b ext=4154 media=10.20.0.12:20812
+2026-12-09T06:22:41Z INFO  [call] call=70271 recording started port=20812
+2026-12-09T06:26:39Z INFO  [sip] INVITE call=70251 from=sbc-a ext=4153 media=10.20.0.11:28652
+2026-12-09T06:26:39Z INFO  [call] call=70251 recording started port=28652
+2026-12-09T06:27:33Z INFO  [sip] BYE call=70197
+2026-12-09T06:27:33Z INFO  [call] call=70197 recording stopped reason=bye duration=1341s
+2026-12-09T06:27:53Z INFO  [sip] INVITE call=70130 from=sbc-b ext=4168 media=10.20.0.12:24080
+2026-12-09T06:27:53Z INFO  [call] call=70130 recording started port=24080
+2026-12-09T06:27:54Z WARN  [sip] SIP retransmission call=70130 attempt=2
+2026-12-09T06:28:52Z INFO  [sip] INVITE call=70149 from=sbc-a ext=4115 media=10.20.0.11:24382
+2026-12-09T06:28:52Z INFO  [call] call=70149 recording started port=24382
+2026-12-09T06:29:14Z INFO  [sip] BYE call=70271
+2026-12-09T06:29:14Z INFO  [call] call=70271 recording stopped reason=bye duration=393s
+2026-12-09T06:29:57Z INFO  [sip] BYE call=70403
+2026-12-09T06:29:57Z INFO  [call] call=70403 recording stopped reason=bye duration=593s
+2026-12-09T06:30:30Z INFO  [sip] BYE call=70288
+2026-12-09T06:30:30Z INFO  [call] call=70288 recording stopped reason=bye duration=1572s
+2026-12-09T06:30:52Z INFO  [sip] BYE call=70385
+2026-12-09T06:30:52Z INFO  [call] call=70385 recording stopped reason=bye duration=550s
+2026-12-09T06:34:35Z INFO  [sip] INVITE call=70140 from=sbc-b ext=4122 media=10.20.0.12:20906
+2026-12-09T06:34:35Z INFO  [call] call=70140 recording started port=20906
+2026-12-09T06:34:54Z INFO  [sip] re-INVITE call=70100 from=sbc-b session refresh media=10.20.0.12:25454
+2026-12-09T06:35:24Z WARN  [rtp] call=70100 no packets for 30s on port 25446
+2026-12-09T06:35:24Z WARN  [call] call=70100 recording stopped reason=rtp_timeout duration=1830s
+2026-12-09T06:36:12Z INFO  [sip] BYE call=70179
+2026-12-09T06:36:12Z INFO  [call] call=70179 recording stopped reason=bye duration=1519s
+2026-12-09T06:36:40Z WARN  [storage] /var/callvault/recordings at 83% (warn threshold 80%)
+2026-12-09T06:38:48Z INFO  [sip] INVITE call=70186 from=sbc-a ext=4164 media=10.20.0.11:25922
+2026-12-09T06:38:48Z INFO  [call] call=70186 recording started port=25922
+2026-12-09T06:38:58Z INFO  [sip] INVITE call=70153 from=sbc-b ext=4160 media=10.20.0.12:29830
+2026-12-09T06:38:58Z INFO  [call] call=70153 recording started port=29830
+2026-12-09T06:38:59Z WARN  [sip] SIP retransmission call=70153 attempt=2
+2026-12-09T06:39:37Z INFO  [sip] INVITE call=70412 from=sbc-a ext=4151 media=10.20.0.11:24920
+2026-12-09T06:39:37Z INFO  [call] call=70412 recording started port=24920
+2026-12-09T06:39:42Z INFO  [sip] INVITE call=70404 from=sbc-b ext=4171 media=10.20.0.12:21768
+2026-12-09T06:39:42Z INFO  [call] call=70404 recording started port=21768
+2026-12-09T06:39:48Z INFO  [sip] BYE call=70140
+2026-12-09T06:39:48Z INFO  [call] call=70140 recording stopped reason=bye duration=313s
+2026-12-09T06:39:50Z INFO  [sip] BYE call=70149
+2026-12-09T06:39:50Z INFO  [call] call=70149 recording stopped reason=bye duration=658s
+2026-12-09T06:40:00Z INFO  [sip] BYE call=70083
+2026-12-09T06:40:00Z INFO  [call] call=70083 recording stopped reason=bye duration=1670s
+2026-12-09T06:40:01Z INFO  [sip] BYE call=70186
+2026-12-09T06:40:01Z INFO  [call] call=70186 recording stopped reason=bye duration=73s
+2026-12-09T06:41:22Z INFO  [sip] INVITE call=70300 from=sbc-a ext=4107 media=10.20.0.11:25976
+2026-12-09T06:41:22Z INFO  [call] call=70300 recording started port=25976
+2026-12-09T06:43:36Z INFO  [sip] INVITE call=70348 from=sbc-b ext=4174 media=10.20.0.12:26106
+2026-12-09T06:43:36Z INFO  [call] call=70348 recording started port=26106
+2026-12-09T06:44:13Z INFO  [sip] INVITE call=70334 from=sbc-a ext=4160 media=10.20.0.11:25348
+2026-12-09T06:44:13Z INFO  [call] call=70334 recording started port=25348
+2026-12-09T06:44:55Z INFO  [sip] BYE call=70153
+2026-12-09T06:44:55Z INFO  [call] call=70153 recording stopped reason=bye duration=357s
+2026-12-09T06:44:55Z INFO  [sip] INVITE call=70396 from=sbc-a ext=4164 media=10.20.0.11:25274
+2026-12-09T06:44:55Z INFO  [call] call=70396 recording started port=25274
+2026-12-09T06:45:31Z INFO  [sip] BYE call=70301
+2026-12-09T06:45:31Z INFO  [call] call=70301 recording stopped reason=bye duration=1521s
+2026-12-09T06:46:16Z INFO  [sip] BYE call=70300
+2026-12-09T06:46:16Z INFO  [call] call=70300 recording stopped reason=bye duration=294s
+2026-12-09T06:46:28Z INFO  [sip] re-INVITE call=70294 from=sbc-b session refresh media=10.20.0.12:20972
+2026-12-09T06:46:53Z INFO  [sip] INVITE call=70406 from=sbc-a ext=4124 media=10.20.0.11:20594
+2026-12-09T06:46:53Z INFO  [call] call=70406 recording started port=20594
+2026-12-09T06:46:57Z INFO  [sip] BYE call=70412
+2026-12-09T06:46:57Z INFO  [call] call=70412 recording stopped reason=bye duration=440s
+2026-12-09T06:46:58Z WARN  [rtp] call=70294 no packets for 30s on port 20970
+2026-12-09T06:46:58Z WARN  [call] call=70294 recording stopped reason=rtp_timeout duration=1830s
+2026-12-09T06:46:58Z INFO  [sip] BYE call=70325
+2026-12-09T06:46:58Z INFO  [call] call=70325 recording stopped reason=bye duration=1619s
+2026-12-09T06:47:15Z INFO  [sip] BYE call=70317
+2026-12-09T06:47:15Z INFO  [call] call=70317 recording stopped reason=bye duration=1550s
+2026-12-09T06:47:23Z INFO  [sip] re-INVITE call=70435 from=sbc-b session refresh media=10.20.0.12:23248
+2026-12-09T06:47:53Z WARN  [rtp] call=70435 no packets for 30s on port 23246
+2026-12-09T06:47:53Z WARN  [call] call=70435 recording stopped reason=rtp_timeout duration=1830s
+2026-12-09T06:48:30Z INFO  [sip] INVITE call=70106 from=sbc-b ext=4153 media=10.20.0.12:22016
+2026-12-09T06:48:30Z INFO  [call] call=70106 recording started port=22016
+2026-12-09T06:49:25Z INFO  [sip] INVITE call=70446 from=sbc-a ext=4109 media=10.20.0.11:25992
+2026-12-09T06:49:25Z INFO  [call] call=70446 recording started port=25992
+2026-12-09T06:50:00Z INFO  [sip] INVITE call=70447 from=sbc-b ext=4157 media=10.20.0.12:24318
+2026-12-09T06:50:00Z INFO  [call] call=70447 recording started port=24318
+2026-12-09T06:50:28Z INFO  [sip] INVITE call=70390 from=sbc-b ext=4142 media=10.20.0.12:23816
+2026-12-09T06:50:28Z INFO  [call] call=70390 recording started port=23816
+2026-12-09T06:51:18Z INFO  [sip] BYE call=70404
+2026-12-09T06:51:18Z INFO  [call] call=70404 recording stopped reason=bye duration=696s
+2026-12-09T06:52:41Z INFO  [sip] INVITE call=70306 from=sbc-b ext=4141 media=10.20.0.12:23722
+2026-12-09T06:52:41Z INFO  [call] call=70306 recording started port=23722
+2026-12-09T06:52:51Z INFO  [sip] BYE call=70130
+2026-12-09T06:52:51Z INFO  [call] call=70130 recording stopped reason=bye duration=1498s
+2026-12-09T06:54:02Z INFO  [sip] BYE call=70251
+2026-12-09T06:54:02Z INFO  [call] call=70251 recording stopped reason=bye duration=1643s
+2026-12-09T06:54:44Z INFO  [sip] INVITE call=70431 from=sbc-b ext=4116 media=10.20.0.12:21246
+2026-12-09T06:54:44Z INFO  [call] call=70431 recording started port=21246
+2026-12-09T06:54:45Z WARN  [sip] SIP retransmission call=70431 attempt=2
+2026-12-09T06:55:15Z INFO  [sip] INVITE call=70371 from=sbc-a ext=4112 media=10.20.0.11:24698
+2026-12-09T06:55:15Z INFO  [call] call=70371 recording started port=24698
+2026-12-09T06:56:04Z INFO  [sip] BYE call=70306
+2026-12-09T06:56:04Z INFO  [call] call=70306 recording stopped reason=bye duration=203s
+2026-12-09T06:56:13Z INFO  [sip] INVITE call=70016 from=sbc-b ext=4185 media=10.20.0.12:24996
+2026-12-09T06:56:13Z INFO  [call] call=70016 recording started port=24996
+2026-12-09T06:57:31Z INFO  [sip] INVITE call=70213 from=sbc-b ext=4163 media=10.20.0.12:28430
+2026-12-09T06:57:31Z INFO  [call] call=70213 recording started port=28430
+2026-12-09T06:58:20Z WARN  [storage] /var/callvault/recordings at 83% (warn threshold 80%)
+2026-12-09T06:58:56Z INFO  [sip] BYE call=70435
+2026-12-09T06:59:24Z INFO  [sip] BYE call=70447
+2026-12-09T06:59:24Z INFO  [call] call=70447 recording stopped reason=bye duration=564s
+2026-12-09T07:01:50Z INFO  [sip] INVITE call=70254 from=sbc-b ext=4146 media=10.20.0.12:25578
+2026-12-09T07:01:50Z INFO  [call] call=70254 recording started port=25578
+2026-12-09T07:02:14Z INFO  [sip] INVITE call=70262 from=sbc-b ext=4146 media=10.20.0.12:22788
+2026-12-09T07:02:14Z INFO  [call] call=70262 recording started port=22788
+2026-12-09T07:02:14Z INFO  [sip] INVITE call=70421 from=sbc-b ext=4113 media=10.20.0.12:27354
+2026-12-09T07:02:14Z INFO  [call] call=70421 recording started port=27354
+2026-12-09T07:02:16Z WARN  [db] slow query 641 ms: INSERT INTO calls
+2026-12-09T07:02:35Z INFO  [sip] INVITE call=70297 from=sbc-b ext=4180 media=10.20.0.12:27870
+2026-12-09T07:02:35Z INFO  [call] call=70297 recording started port=27870
+2026-12-09T07:02:37Z INFO  [sip] INVITE call=70097 from=sbc-b ext=4143 media=10.20.0.12:23658
+2026-12-09T07:02:37Z INFO  [call] call=70097 recording started port=23658
+2026-12-09T07:02:48Z INFO  [sip] BYE call=70294
+2026-12-09T07:03:40Z INFO  [sip] INVITE call=70266 from=sbc-b ext=4149 media=10.20.0.12:27590
+2026-12-09T07:03:40Z INFO  [call] call=70266 recording started port=27590
+2026-12-09T07:06:00Z INFO  [sip] INVITE call=70113 from=sbc-b ext=4161 media=10.20.0.12:27466
+2026-12-09T07:06:00Z INFO  [call] call=70113 recording started port=27466
+2026-12-09T07:06:08Z INFO  [sip] BYE call=70390
+2026-12-09T07:06:08Z INFO  [call] call=70390 recording stopped reason=bye duration=940s
+2026-12-09T07:06:45Z INFO  [sip] INVITE call=70284 from=sbc-b ext=4174 media=10.20.0.12:22052
+2026-12-09T07:06:45Z INFO  [call] call=70284 recording started port=22052
+2026-12-09T07:06:46Z WARN  [sip] SIP retransmission call=70284 attempt=2
+2026-12-09T07:07:35Z INFO  [sip] INVITE call=70233 from=sbc-a ext=4134 media=10.20.0.11:21590
+2026-12-09T07:07:35Z INFO  [call] call=70233 recording started port=21590
+2026-12-09T07:07:43Z INFO  [sip] BYE call=70297
+2026-12-09T07:07:43Z INFO  [call] call=70297 recording stopped reason=bye duration=308s
+2026-12-09T07:10:30Z INFO  [sip] INVITE call=70424 from=sbc-b ext=4172 media=10.20.0.12:21274
+2026-12-09T07:10:30Z INFO  [call] call=70424 recording started port=21274
+2026-12-09T07:11:34Z INFO  [sip] INVITE call=70189 from=sbc-b ext=4189 media=10.20.0.12:23494
+2026-12-09T07:11:34Z INFO  [call] call=70189 recording started port=23494
+2026-12-09T07:11:35Z INFO  [sip] BYE call=70396
+2026-12-09T07:11:35Z INFO  [call] call=70396 recording stopped reason=bye duration=1600s
+2026-12-09T07:13:34Z INFO  [sip] BYE call=70106
+2026-12-09T07:13:34Z INFO  [call] call=70106 recording stopped reason=bye duration=1504s
+2026-12-09T07:13:36Z INFO  [sip] re-INVITE call=70348 from=sbc-b session refresh media=10.20.0.12:26114
+2026-12-09T07:13:42Z INFO  [sip] INVITE call=70172 from=sbc-a ext=4119 media=10.20.0.11:20782
+2026-12-09T07:13:42Z INFO  [call] call=70172 recording started port=20782
+2026-12-09T07:14:06Z WARN  [rtp] call=70348 no packets for 30s on port 26106
+2026-12-09T07:14:06Z WARN  [call] call=70348 recording stopped reason=rtp_timeout duration=1830s
+2026-12-09T07:14:13Z INFO  [sip] UPDATE call=70334 from=sbc-a session refresh
+2026-12-09T07:16:15Z INFO  [sip] BYE call=70421
+2026-12-09T07:16:15Z INFO  [call] call=70421 recording stopped reason=bye duration=841s
+2026-12-09T07:16:29Z INFO  [sip] BYE call=70446
+2026-12-09T07:16:29Z INFO  [call] call=70446 recording stopped reason=bye duration=1624s
+2026-12-09T07:16:39Z INFO  [sip] BYE call=70431
+2026-12-09T07:16:39Z INFO  [call] call=70431 recording stopped reason=bye duration=1315s
+2026-12-09T07:16:40Z INFO  [sip] INVITE call=70061 from=sbc-a ext=4124 media=10.20.0.11:27138
+2026-12-09T07:16:40Z INFO  [call] call=70061 recording started port=27138
+2026-12-09T07:16:52Z INFO  [sip] INVITE call=70417 from=sbc-b ext=4101 media=10.20.0.12:27106
+2026-12-09T07:16:52Z INFO  [call] call=70417 recording started port=27106
+2026-12-09T07:16:53Z INFO  [sip] UPDATE call=70406 from=sbc-a session refresh
+2026-12-09T07:17:15Z INFO  [sip] BYE call=70334
+2026-12-09T07:17:15Z INFO  [call] call=70334 recording stopped reason=bye duration=1982s
+2026-12-09T07:17:40Z INFO  [sip] BYE call=70061
+2026-12-09T07:17:40Z INFO  [call] call=70061 recording stopped reason=bye duration=60s
+2026-12-09T07:17:41Z INFO  [sip] INVITE call=70063 from=sbc-a ext=4183 media=10.20.0.11:24534
+2026-12-09T07:17:41Z INFO  [call] call=70063 recording started port=24534
+2026-12-09T07:19:01Z INFO  [sip] BYE call=70172
+2026-12-09T07:19:01Z INFO  [call] call=70172 recording stopped reason=bye duration=319s
+2026-12-09T07:20:00Z WARN  [storage] /var/callvault/recordings at 83% (warn threshold 80%)
+2026-12-09T07:20:09Z INFO  [sip] INVITE call=70053 from=sbc-a ext=4133 media=10.20.0.11:23564
+2026-12-09T07:20:09Z INFO  [call] call=70053 recording started port=23564
+2026-12-09T07:20:15Z INFO  [sip] INVITE call=70029 from=sbc-a ext=4135 media=10.20.0.11:29578
+2026-12-09T07:20:15Z INFO  [call] call=70029 recording started port=29578
+2026-12-09T07:20:16Z WARN  [sip] SIP retransmission call=70029 attempt=2
+2026-12-09T07:20:24Z INFO  [sip] BYE call=70424
+2026-12-09T07:20:24Z INFO  [call] call=70424 recording stopped reason=bye duration=594s
+2026-12-09T07:20:38Z INFO  [sip] INVITE call=70281 from=sbc-a ext=4134 media=10.20.0.11:27550
+2026-12-09T07:20:38Z INFO  [call] call=70281 recording started port=27550
+2026-12-09T07:20:40Z WARN  [db] slow query 691 ms: INSERT INTO calls
+2026-12-09T07:21:26Z INFO  [sip] INVITE call=70386 from=sbc-a ext=4141 media=10.20.0.11:29196
+2026-12-09T07:21:26Z INFO  [call] call=70386 recording started port=29196
+2026-12-09T07:21:52Z INFO  [sip] INVITE call=70368 from=sbc-b ext=4160 media=10.20.0.12:25744
+2026-12-09T07:21:52Z INFO  [call] call=70368 recording started port=25744
+2026-12-09T07:22:00Z INFO  [sip] BYE call=70371
+2026-12-09T07:22:00Z INFO  [call] call=70371 recording stopped reason=bye duration=1605s
+2026-12-09T07:22:53Z INFO  [sip] INVITE call=70293 from=sbc-a ext=4108 media=10.20.0.11:24818
+2026-12-09T07:22:53Z INFO  [call] call=70293 recording started port=24818
+2026-12-09T07:23:01Z INFO  [sip] INVITE call=70203 from=sbc-a ext=4120 media=10.20.0.11:29464
+2026-12-09T07:23:01Z INFO  [call] call=70203 recording started port=29464
+2026-12-09T07:25:20Z INFO  [sip] BYE call=70386
+2026-12-09T07:25:20Z INFO  [call] call=70386 recording stopped reason=bye duration=234s
+2026-12-09T07:25:23Z INFO  [sip] INVITE call=70292 from=sbc-b ext=4165 media=10.20.0.12:20454
+2026-12-09T07:25:23Z INFO  [call] call=70292 recording started port=20454
+2026-12-09T07:25:57Z INFO  [sip] INVITE call=70458 from=sbc-a ext=4109 media=10.20.0.11:22096
+2026-12-09T07:25:57Z INFO  [call] call=70458 recording started port=22096
+2026-12-09T07:26:11Z INFO  [sip] BYE call=70293
+2026-12-09T07:26:11Z INFO  [call] call=70293 recording stopped reason=bye duration=198s
+2026-12-09T07:26:13Z INFO  [sip] re-INVITE call=70016 from=sbc-b session refresh media=10.20.0.12:24996
+2026-12-09T07:26:20Z INFO  [sip] BYE call=70233
+2026-12-09T07:26:20Z INFO  [call] call=70233 recording stopped reason=bye duration=1125s
+2026-12-09T07:26:24Z WARN  [rtp] call=70097 no packets for 30s on port 23658
+2026-12-09T07:26:24Z WARN  [call] call=70097 recording stopped reason=rtp_timeout duration=1427s
+2026-12-09T07:27:31Z INFO  [sip] re-INVITE call=70213 from=sbc-b session refresh media=10.20.0.12:28430
+2026-12-09T07:27:59Z INFO  [sip] INVITE call=70175 from=sbc-b ext=4135 media=10.20.0.12:24544
+2026-12-09T07:27:59Z INFO  [call] call=70175 recording started port=24544
+2026-12-09T07:29:09Z INFO  [sip] INVITE call=70200 from=sbc-a ext=4189 media=10.20.0.11:24314
+2026-12-09T07:29:09Z INFO  [call] call=70200 recording started port=24314
+2026-12-09T07:29:23Z INFO  [sip] BYE call=70189
+2026-12-09T07:29:23Z INFO  [call] call=70189 recording stopped reason=bye duration=1069s
+2026-12-09T07:29:31Z INFO  [sip] INVITE call=70318 from=sbc-a ext=4132 media=10.20.0.11:27422
+2026-12-09T07:29:31Z INFO  [call] call=70318 recording started port=27422
+2026-12-09T07:29:35Z INFO  [sip] BYE call=70029
+2026-12-09T07:29:35Z INFO  [call] call=70029 recording stopped reason=bye duration=560s
+2026-12-09T07:30:28Z INFO  [sip] BYE call=70213
+2026-12-09T07:30:28Z INFO  [call] call=70213 recording stopped reason=bye duration=1977s
+2026-12-09T07:31:01Z INFO  [sip] INVITE call=70276 from=sbc-b ext=4117 media=10.20.0.12:27160
+2026-12-09T07:31:01Z INFO  [call] call=70276 recording started port=27160
+2026-12-09T07:31:50Z INFO  [sip] re-INVITE call=70254 from=sbc-b session refresh media=10.20.0.12:25580
+2026-12-09T07:32:05Z INFO  [sip] BYE call=70417
+2026-12-09T07:32:05Z INFO  [call] call=70417 recording stopped reason=bye duration=913s
+2026-12-09T07:32:14Z INFO  [sip] re-INVITE call=70262 from=sbc-b session refresh media=10.20.0.12:22790
+2026-12-09T07:32:20Z WARN  [rtp] call=70254 no packets for 30s on port 25578
+2026-12-09T07:32:20Z WARN  [call] call=70254 recording stopped reason=rtp_timeout duration=1830s
+2026-12-09T07:32:21Z INFO  [sip] BYE call=70113
+2026-12-09T07:32:21Z INFO  [call] call=70113 recording stopped reason=bye duration=1581s
+2026-12-09T07:32:32Z INFO  [sip] INVITE call=70235 from=sbc-b ext=4170 media=10.20.0.12:29808
+2026-12-09T07:32:32Z INFO  [call] call=70235 recording started port=29808
+2026-12-09T07:32:44Z WARN  [rtp] call=70262 no packets for 30s on port 22788
+2026-12-09T07:32:44Z WARN  [call] call=70262 recording stopped reason=rtp_timeout duration=1830s
+2026-12-09T07:33:40Z INFO  [sip] re-INVITE call=70266 from=sbc-b session refresh media=10.20.0.12:27592
+2026-12-09T07:34:02Z INFO  [sip] INVITE call=70282 from=sbc-b ext=4140 media=10.20.0.12:29624
+2026-12-09T07:34:02Z INFO  [call] call=70282 recording started port=29624
+2026-12-09T07:34:10Z WARN  [rtp] call=70266 no packets for 30s on port 27590
+2026-12-09T07:34:10Z WARN  [call] call=70266 recording stopped reason=rtp_timeout duration=1830s
+2026-12-09T07:34:45Z INFO  [sip] BYE call=70053
+2026-12-09T07:34:45Z INFO  [call] call=70053 recording stopped reason=bye duration=876s
+2026-12-09T07:36:30Z INFO  [sip] BYE call=70318
+2026-12-09T07:36:30Z INFO  [call] call=70318 recording stopped reason=bye duration=419s
+2026-12-09T07:36:45Z INFO  [sip] re-INVITE call=70284 from=sbc-b session refresh media=10.20.0.12:22054
+2026-12-09T07:36:56Z INFO  [sip] BYE call=70284
+2026-12-09T07:36:56Z INFO  [call] call=70284 recording stopped reason=bye duration=1811s
+2026-12-09T07:37:22Z INFO  [sip] BYE call=70063
+2026-12-09T07:37:22Z INFO  [call] call=70063 recording stopped reason=bye duration=1181s
+2026-12-09T07:37:39Z INFO  [sip] BYE call=70406
+2026-12-09T07:37:39Z INFO  [call] call=70406 recording stopped reason=bye duration=3046s
+2026-12-09T07:37:58Z INFO  [sip] BYE call=70281
+2026-12-09T07:37:58Z INFO  [call] call=70281 recording stopped reason=bye duration=1040s
+2026-12-09T07:39:20Z INFO  [sip] INVITE call=70321 from=sbc-b ext=4152 media=10.20.0.12:29576
+2026-12-09T07:39:20Z INFO  [call] call=70321 recording started port=29576
+2026-12-09T07:39:27Z INFO  [sip] BYE call=70276
+2026-12-09T07:39:27Z INFO  [call] call=70276 recording stopped reason=bye duration=506s
+2026-12-09T07:39:41Z INFO  [sip] INVITE call=70243 from=sbc-a ext=4186 media=10.20.0.11:29190
+2026-12-09T07:39:41Z INFO  [call] call=70243 recording started port=29190
+2026-12-09T07:39:44Z INFO  [sip] BYE call=70203
+2026-12-09T07:39:44Z INFO  [call] call=70203 recording stopped reason=bye duration=1003s
+2026-12-09T07:40:02Z INFO  [sip] INVITE call=70136 from=sbc-a ext=4110 media=10.20.0.11:26268
+2026-12-09T07:40:02Z INFO  [call] call=70136 recording started port=26268
+2026-12-09T07:40:03Z WARN  [sip] SIP retransmission call=70136 attempt=2
+2026-12-09T07:40:23Z INFO  [sip] INVITE call=70173 from=sbc-b ext=4168 media=10.20.0.12:29936
+2026-12-09T07:40:23Z INFO  [call] call=70173 recording started port=29936
+2026-12-09T07:40:45Z INFO  [sip] INVITE call=70280 from=sbc-a ext=4117 media=10.20.0.11:22184
+2026-12-09T07:40:45Z INFO  [call] call=70280 recording started port=22184
+2026-12-09T07:41:06Z INFO  [sip] BYE call=70173
+2026-12-09T07:41:06Z INFO  [call] call=70173 recording stopped reason=bye duration=43s
+2026-12-09T07:41:19Z INFO  [sip] BYE call=70368
+2026-12-09T07:41:19Z INFO  [call] call=70368 recording stopped reason=bye duration=1167s
+2026-12-09T07:41:40Z WARN  [storage] /var/callvault/recordings at 83% (warn threshold 80%)
+2026-12-09T07:44:05Z INFO  [sip] BYE call=70292
+2026-12-09T07:44:05Z INFO  [call] call=70292 recording stopped reason=bye duration=1122s
+2026-12-09T07:44:23Z INFO  [sip] BYE call=70016
+2026-12-09T07:44:23Z INFO  [call] call=70016 recording stopped reason=bye duration=2890s
+2026-12-09T07:45:06Z INFO  [sip] INVITE call=70269 from=sbc-a ext=4128 media=10.20.0.11:21288
+2026-12-09T07:45:06Z INFO  [call] call=70269 recording started port=21288
+2026-12-09T07:45:07Z WARN  [sip] SIP retransmission call=70269 attempt=2
+2026-12-09T07:45:34Z INFO  [sip] INVITE call=70023 from=sbc-b ext=4143 media=10.20.0.12:29870
+2026-12-09T07:45:34Z INFO  [call] call=70023 recording started port=29870
+2026-12-09T07:46:31Z INFO  [sip] INVITE call=70162 from=sbc-a ext=4161 media=10.20.0.11:21774
+2026-12-09T07:46:31Z INFO  [call] call=70162 recording started port=21774
+2026-12-09T07:46:40Z INFO  [sip] INVITE call=70077 from=sbc-b ext=4138 media=10.20.0.12:23552
+2026-12-09T07:46:40Z INFO  [call] call=70077 recording started port=23552
+2026-12-09T07:47:09Z INFO  [sip] INVITE call=70146 from=sbc-a ext=4153 media=10.20.0.11:23688
+2026-12-09T07:47:09Z INFO  [call] call=70146 recording started port=23688
+2026-12-09T07:47:35Z INFO  [sip] BYE call=70023
+2026-12-09T07:47:35Z INFO  [call] call=70023 recording stopped reason=bye duration=121s
+2026-12-09T07:47:38Z INFO  [sip] INVITE call=70183 from=sbc-b ext=4159 media=10.20.0.12:23400
+2026-12-09T07:47:38Z INFO  [call] call=70183 recording started port=23400
+2026-12-09T07:47:39Z INFO  [sip] BYE call=70269
+2026-12-09T07:47:39Z INFO  [call] call=70269 recording stopped reason=bye duration=153s
+2026-12-09T07:48:24Z INFO  [sip] BYE call=70321
+2026-12-09T07:48:24Z INFO  [call] call=70321 recording stopped reason=bye duration=544s
+2026-12-09T07:48:26Z INFO  [sip] BYE call=70458
+2026-12-09T07:48:26Z INFO  [call] call=70458 recording stopped reason=bye duration=1349s
+2026-12-09T07:48:27Z INFO  [sip] BYE call=70235
+2026-12-09T07:48:27Z INFO  [call] call=70235 recording stopped reason=bye duration=955s
+2026-12-09T07:49:32Z INFO  [sip] BYE call=70262
+2026-12-09T07:50:59Z INFO  [sip] INVITE call=70091 from=sbc-b ext=4190 media=10.20.0.12:29896
+2026-12-09T07:50:59Z INFO  [call] call=70091 recording started port=29896
+2026-12-09T07:51:45Z INFO  [sip] INVITE call=70099 from=sbc-a ext=4178 media=10.20.0.11:21466
+2026-12-09T07:51:45Z INFO  [call] call=70099 recording started port=21466
+2026-12-09T07:52:20Z INFO  [sip] INVITE call=70214 from=sbc-b ext=4125 media=10.20.0.12:29798
+2026-12-09T07:52:20Z INFO  [call] call=70214 recording started port=29798
+2026-12-09T07:52:40Z INFO  [sip] INVITE call=70228 from=sbc-b ext=4114 media=10.20.0.12:24906
+2026-12-09T07:52:40Z INFO  [call] call=70228 recording started port=24906
+2026-12-09T07:53:03Z INFO  [sip] INVITE call=70442 from=sbc-a ext=4161 media=10.20.0.11:20028
+2026-12-09T07:53:03Z INFO  [call] call=70442 recording started port=20028
+2026-12-09T07:53:58Z INFO  [sip] BYE call=70077
+2026-12-09T07:53:58Z INFO  [call] call=70077 recording stopped reason=bye duration=438s
+2026-12-09T07:54:07Z INFO  [sip] BYE call=70175
+2026-12-09T07:54:07Z INFO  [call] call=70175 recording stopped reason=bye duration=1568s
+2026-12-09T07:54:35Z INFO  [sip] INVITE call=70222 from=sbc-a ext=4125 media=10.20.0.11:26368
+2026-12-09T07:54:35Z INFO  [call] call=70222 recording started port=26368
+2026-12-09T07:54:54Z INFO  [sip] BYE call=70099
+2026-12-09T07:54:54Z INFO  [call] call=70099 recording stopped reason=bye duration=189s
+2026-12-09T07:54:56Z INFO  [sip] BYE call=70200
+2026-12-09T07:54:56Z INFO  [call] call=70200 recording stopped reason=bye duration=1547s
+2026-12-09T07:56:08Z INFO  [sip] INVITE call=70166 from=sbc-a ext=4134 media=10.20.0.11:29364
+2026-12-09T07:56:08Z INFO  [call] call=70166 recording started port=29364
+2026-12-09T07:56:38Z INFO  [sip] INVITE call=70124 from=sbc-a ext=4148 media=10.20.0.11:25116
+2026-12-09T07:56:38Z INFO  [call] call=70124 recording started port=25116
+2026-12-09T07:57:17Z INFO  [sip] INVITE call=70260 from=sbc-a ext=4172 media=10.20.0.11:25196
+2026-12-09T07:57:17Z INFO  [call] call=70260 recording started port=25196
+2026-12-09T07:57:26Z INFO  [sip] BYE call=70136
+2026-12-09T07:57:26Z INFO  [call] call=70136 recording stopped reason=bye duration=1044s
+2026-12-09T07:58:08Z INFO  [sip] BYE call=70222
+2026-12-09T07:58:08Z INFO  [call] call=70222 recording stopped reason=bye duration=213s
+2026-12-09T07:58:27Z INFO  [sip] INVITE call=70305 from=sbc-a ext=4135 media=10.20.0.11:25436
+2026-12-09T07:58:27Z INFO  [call] call=70305 recording started port=25436
+2026-12-09T07:58:28Z WARN  [sip] SIP retransmission call=70305 attempt=2
+2026-12-09T07:58:44Z INFO  [sip] INVITE call=70049 from=sbc-b ext=4161 media=10.20.0.12:26980
+2026-12-09T07:58:44Z INFO  [call] call=70049 recording started port=26980
+2026-12-09T08:00:27Z INFO  [sip] BYE call=70228
+2026-12-09T08:00:27Z INFO  [call] call=70228 recording stopped reason=bye duration=467s
+2026-12-09T08:02:43Z WARN  [rtp] call=70280 no packets for 30s on port 22184
+2026-12-09T08:02:43Z WARN  [call] call=70280 recording stopped reason=rtp_timeout duration=1318s
+2026-12-09T08:02:48Z INFO  [sip] INVITE call=70363 from=sbc-b ext=4140 media=10.20.0.12:25382
+2026-12-09T08:02:48Z INFO  [call] call=70363 recording started port=25382
+2026-12-09T08:02:52Z INFO  [sip] BYE call=70049
+2026-12-09T08:02:52Z INFO  [call] call=70049 recording stopped reason=bye duration=248s
+2026-12-09T08:02:59Z INFO  [sip] INVITE call=70244 from=sbc-b ext=4165 media=10.20.0.12:21220
+2026-12-09T08:02:59Z INFO  [call] call=70244 recording started port=21220
+2026-12-09T08:03:10Z INFO  [sip] INVITE call=70337 from=sbc-b ext=4150 media=10.20.0.12:21264
+2026-12-09T08:03:10Z INFO  [call] call=70337 recording started port=21264
+2026-12-09T08:03:20Z WARN  [storage] /var/callvault/recordings at 83% (warn threshold 80%)
+2026-12-09T08:03:39Z INFO  [sip] INVITE call=70009 from=sbc-a ext=4141 media=10.20.0.11:22688
+2026-12-09T08:03:39Z INFO  [call] call=70009 recording started port=22688
+2026-12-09T08:04:02Z INFO  [sip] re-INVITE call=70282 from=sbc-b session refresh media=10.20.0.12:29626
+2026-12-09T08:04:32Z WARN  [rtp] call=70282 no packets for 30s on port 29624
+2026-12-09T08:04:32Z WARN  [call] call=70282 recording stopped reason=rtp_timeout duration=1830s
+2026-12-09T08:04:35Z INFO  [sip] INVITE call=70033 from=sbc-a ext=4157 media=10.20.0.11:24180
+2026-12-09T08:04:35Z INFO  [call] call=70033 recording started port=24180
+2026-12-09T08:04:59Z INFO  [sip] BYE call=70009
+2026-12-09T08:04:59Z INFO  [call] call=70009 recording stopped reason=bye duration=80s
+2026-12-09T08:05:28Z INFO  [sip] INVITE call=70232 from=sbc-a ext=4180 media=10.20.0.11:23668
+2026-12-09T08:05:28Z INFO  [call] call=70232 recording started port=23668
+2026-12-09T08:05:52Z INFO  [sip] INVITE call=70093 from=sbc-a ext=4121 media=10.20.0.11:28552
+2026-12-09T08:05:52Z INFO  [call] call=70093 recording started port=28552
+2026-12-09T08:07:28Z INFO  [sip] BYE call=70243
+2026-12-09T08:07:28Z INFO  [call] call=70243 recording stopped reason=bye duration=1667s
+2026-12-09T08:07:55Z INFO  [sip] INVITE call=70422 from=sbc-b ext=4162 media=10.20.0.12:20662
+2026-12-09T08:07:55Z INFO  [call] call=70422 recording started port=20662
+2026-12-09T08:07:57Z WARN  [db] slow query 663 ms: INSERT INTO calls
+2026-12-09T08:08:01Z INFO  [sip] BYE call=70232
+2026-12-09T08:08:01Z INFO  [call] call=70232 recording stopped reason=bye duration=153s
+2026-12-09T08:08:18Z INFO  [sip] INVITE call=70001 from=sbc-a ext=4149 media=10.20.0.11:24604
+2026-12-09T08:08:18Z INFO  [call] call=70001 recording started port=24604
+2026-12-09T08:09:08Z INFO  [sip] BYE call=70033
+2026-12-09T08:09:08Z INFO  [call] call=70033 recording stopped reason=bye duration=273s
+2026-12-09T08:11:08Z INFO  [sip] BYE call=70124
+2026-12-09T08:11:08Z INFO  [call] call=70124 recording stopped reason=bye duration=870s
+2026-12-09T08:12:45Z INFO  [sip] INVITE call=70375 from=sbc-b ext=4143 media=10.20.0.12:25882
+2026-12-09T08:12:45Z INFO  [call] call=70375 recording started port=25882
+2026-12-09T08:12:49Z INFO  [sip] INVITE call=70344 from=sbc-b ext=4121 media=10.20.0.12:26968
+2026-12-09T08:12:49Z INFO  [call] call=70344 recording started port=26968
+2026-12-09T08:13:27Z INFO  [sip] INVITE call=70249 from=sbc-a ext=4126 media=10.20.0.11:23144
+2026-12-09T08:13:27Z INFO  [call] call=70249 recording started port=23144
+2026-12-09T08:14:10Z INFO  [sip] INVITE call=70245 from=sbc-a ext=4180 media=10.20.0.11:20544
+2026-12-09T08:14:10Z INFO  [call] call=70245 recording started port=20544
+2026-12-09T08:14:19Z INFO  [sip] BYE call=70442
+2026-12-09T08:14:19Z INFO  [call] call=70442 recording stopped reason=bye duration=1276s
+2026-12-09T08:14:58Z INFO  [sip] BYE call=70093
+2026-12-09T08:14:58Z INFO  [call] call=70093 recording stopped reason=bye duration=546s
+2026-12-09T08:15:05Z INFO  [sip] BYE call=70214
+2026-12-09T08:15:05Z INFO  [call] call=70214 recording stopped reason=bye duration=1365s
+2026-12-09T08:15:11Z INFO  [sip] INVITE call=70352 from=sbc-a ext=4109 media=10.20.0.11:20502
+2026-12-09T08:15:11Z INFO  [call] call=70352 recording started port=20502
+2026-12-09T08:15:18Z INFO  [sip] INVITE call=70067 from=sbc-a ext=4168 media=10.20.0.11:27722
+2026-12-09T08:15:18Z INFO  [call] call=70067 recording started port=27722
+2026-12-09T08:15:21Z INFO  [sip] BYE call=70375
+2026-12-09T08:15:21Z INFO  [call] call=70375 recording stopped reason=bye duration=156s
+2026-12-09T08:15:47Z INFO  [sip] BYE call=70091
+2026-12-09T08:15:47Z INFO  [call] call=70091 recording stopped reason=bye duration=1488s
+2026-12-09T08:16:03Z INFO  [sip] BYE call=70260
+2026-12-09T08:16:03Z INFO  [call] call=70260 recording stopped reason=bye duration=1126s
+2026-12-09T08:16:31Z INFO  [sip] UPDATE call=70162 from=sbc-a session refresh
+2026-12-09T08:17:09Z INFO  [sip] UPDATE call=70146 from=sbc-a session refresh
+2026-12-09T08:17:22Z INFO  [sip] INVITE call=70239 from=sbc-b ext=4113 media=10.20.0.12:21696
+2026-12-09T08:17:22Z INFO  [call] call=70239 recording started port=21696
+2026-12-09T08:17:26Z INFO  [sip] INVITE call=70087 from=sbc-b ext=4111 media=10.20.0.12:28374
+2026-12-09T08:17:26Z INFO  [call] call=70087 recording started port=28374
+2026-12-09T08:17:38Z INFO  [sip] re-INVITE call=70183 from=sbc-b session refresh media=10.20.0.12:23400
+2026-12-09T08:18:30Z INFO  [sip] INVITE call=70366 from=sbc-a ext=4110 media=10.20.0.11:20592
+2026-12-09T08:18:30Z INFO  [call] call=70366 recording started port=20592
+2026-12-09T08:20:49Z INFO  [sip] BYE call=70162
+2026-12-09T08:20:49Z INFO  [call] call=70162 recording stopped reason=bye duration=2058s
+2026-12-09T08:20:50Z INFO  [sip] INVITE call=70159 from=sbc-b ext=4165 media=10.20.0.12:27172
+2026-12-09T08:20:50Z INFO  [call] call=70159 recording started port=27172
+2026-12-09T08:21:52Z INFO  [sip] BYE call=70344
+2026-12-09T08:21:52Z INFO  [call] call=70344 recording stopped reason=bye duration=543s
+2026-12-09T08:22:40Z WARN  [rtp] call=70363 no packets for 30s on port 25382
+2026-12-09T08:22:40Z WARN  [call] call=70363 recording stopped reason=rtp_timeout duration=1192s
+2026-12-09T08:23:56Z INFO  [sip] INVITE call=70154 from=sbc-b ext=4120 media=10.20.0.12:27302
+2026-12-09T08:23:56Z INFO  [call] call=70154 recording started port=27302
+2026-12-09T08:24:04Z INFO  [sip] BYE call=70067
+2026-12-09T08:24:04Z INFO  [call] call=70067 recording stopped reason=bye duration=526s
+2026-12-09T08:24:27Z INFO  [sip] INVITE call=70381 from=sbc-b ext=4105 media=10.20.0.12:27066
+2026-12-09T08:24:27Z INFO  [call] call=70381 recording started port=27066
+2026-12-09T08:24:40Z INFO  [sip] INVITE call=70071 from=sbc-b ext=4126 media=10.20.0.12:21728
+2026-12-09T08:24:40Z INFO  [call] call=70071 recording started port=21728
+2026-12-09T08:24:46Z INFO  [sip] BYE call=70305
+2026-12-09T08:24:46Z INFO  [call] call=70305 recording stopped reason=bye duration=1579s
+2026-12-09T08:25:00Z WARN  [storage] /var/callvault/recordings at 83% (warn threshold 80%)
+2026-12-09T08:26:08Z INFO  [sip] UPDATE call=70166 from=sbc-a session refresh
+2026-12-09T08:26:12Z INFO  [sip] BYE call=70159
+2026-12-09T08:26:12Z INFO  [call] call=70159 recording stopped reason=bye duration=322s
+2026-12-09T08:26:40Z INFO  [sip] INVITE call=70185 from=sbc-b ext=4165 media=10.20.0.12:27388
+2026-12-09T08:26:40Z INFO  [call] call=70185 recording started port=27388
+2026-12-09T08:27:00Z INFO  [sip] INVITE call=70163 from=sbc-a ext=4151 media=10.20.0.11:25484
+2026-12-09T08:27:00Z INFO  [call] call=70163 recording started port=25484
+2026-12-09T08:27:24Z INFO  [sip] BYE call=70366
+2026-12-09T08:27:24Z INFO  [call] call=70366 recording stopped reason=bye duration=534s
+2026-12-09T08:27:32Z INFO  [sip] BYE call=70154
+2026-12-09T08:27:32Z INFO  [call] call=70154 recording stopped reason=bye duration=216s
+2026-12-09T08:29:45Z INFO  [sip] BYE call=70244
+2026-12-09T08:29:45Z INFO  [call] call=70244 recording stopped reason=bye duration=1606s
+2026-12-09T08:30:19Z INFO  [sip] INVITE call=70045 from=sbc-a ext=4103 media=10.20.0.11:21238
+2026-12-09T08:30:19Z INFO  [call] call=70045 recording started port=21238
+2026-12-09T08:30:53Z INFO  [sip] BYE call=70001
+2026-12-09T08:30:53Z INFO  [call] call=70001 recording stopped reason=bye duration=1355s
+2026-12-09T08:31:23Z INFO  [sip] INVITE call=70452 from=sbc-a ext=4102 media=10.20.0.11:22414
+2026-12-09T08:31:23Z INFO  [call] call=70452 recording started port=22414
+2026-12-09T08:31:41Z INFO  [sip] BYE call=70045
+2026-12-09T08:31:41Z INFO  [call] call=70045 recording stopped reason=bye duration=82s
+2026-12-09T08:32:03Z INFO  [sip] BYE call=70352
+2026-12-09T08:32:03Z INFO  [call] call=70352 recording stopped reason=bye duration=1012s
+2026-12-09T08:32:25Z INFO  [sip] INVITE call=70395 from=sbc-a ext=4149 media=10.20.0.11:28858
+2026-12-09T08:32:25Z INFO  [call] call=70395 recording started port=28858
+2026-12-09T08:32:26Z INFO  [sip] INVITE call=70017 from=sbc-a ext=4131 media=10.20.0.11:22898
+2026-12-09T08:32:26Z INFO  [call] call=70017 recording started port=22898
+2026-12-09T08:33:06Z INFO  [sip] BYE call=70146
+2026-12-09T08:33:06Z INFO  [call] call=70146 recording stopped reason=bye duration=2757s
+2026-12-09T08:33:10Z INFO  [sip] re-INVITE call=70337 from=sbc-b session refresh media=10.20.0.12:21266
+2026-12-09T08:33:18Z INFO  [sip] BYE call=70337
+2026-12-09T08:33:18Z INFO  [call] call=70337 recording stopped reason=bye duration=1808s
+2026-12-09T08:33:38Z INFO  [sip] BYE call=70163
+2026-12-09T08:33:38Z INFO  [call] call=70163 recording stopped reason=bye duration=398s
+2026-12-09T08:34:43Z INFO  [sip] BYE call=70185
+2026-12-09T08:34:43Z INFO  [call] call=70185 recording stopped reason=bye duration=483s
+2026-12-09T08:34:45Z INFO  [sip] INVITE call=70092 from=sbc-a ext=4157 media=10.20.0.11:25414
+2026-12-09T08:34:45Z INFO  [call] call=70092 recording started port=25414
+2026-12-09T08:35:04Z INFO  [sip] BYE call=70249
+2026-12-09T08:35:04Z INFO  [call] call=70249 recording stopped reason=bye duration=1297s
+2026-12-09T08:36:14Z INFO  [sip] BYE call=70452
+2026-12-09T08:36:14Z INFO  [call] call=70452 recording stopped reason=bye duration=291s
+2026-12-09T08:36:43Z INFO  [sip] BYE call=70395
+2026-12-09T08:36:43Z INFO  [call] call=70395 recording stopped reason=bye duration=258s
+2026-12-09T08:37:08Z INFO  [sip] BYE call=70087
+2026-12-09T08:37:08Z INFO  [call] call=70087 recording stopped reason=bye duration=1182s
+2026-12-09T08:37:54Z INFO  [sip] INVITE call=70392 from=sbc-a ext=4126 media=10.20.0.11:20642
+2026-12-09T08:37:54Z INFO  [call] call=70392 recording started port=20642
+2026-12-09T08:37:55Z INFO  [sip] re-INVITE call=70422 from=sbc-b session refresh media=10.20.0.12:20662
+2026-12-09T08:38:03Z INFO  [sip] BYE call=70166
+2026-12-09T08:38:03Z INFO  [call] call=70166 recording stopped reason=bye duration=2515s
+2026-12-09T08:38:21Z INFO  [sip] BYE call=70071
+2026-12-09T08:38:21Z INFO  [call] call=70071 recording stopped reason=bye duration=821s
+2026-12-09T08:38:48Z INFO  [sip] BYE call=70245
+2026-12-09T08:38:48Z INFO  [call] call=70245 recording stopped reason=bye duration=1478s
+2026-12-09T08:41:29Z INFO  [sip] BYE call=70092
+2026-12-09T08:41:29Z INFO  [call] call=70092 recording stopped reason=bye duration=404s
+2026-12-09T08:42:20Z INFO  [sip] INVITE call=70043 from=sbc-a ext=4159 media=10.20.0.11:23514
+2026-12-09T08:42:20Z INFO  [call] call=70043 recording started port=23514
+2026-12-09T08:42:34Z INFO  [sip] BYE call=70183
+2026-12-09T08:42:34Z INFO  [call] call=70183 recording stopped reason=bye duration=3296s
+2026-12-09T08:43:00Z INFO  [sip] INVITE call=70138 from=sbc-a ext=4154 media=10.20.0.11:29354
+2026-12-09T08:43:00Z INFO  [call] call=70138 recording started port=29354
+2026-12-09T08:43:38Z INFO  [sip] INVITE call=70258 from=sbc-b ext=4185 media=10.20.0.12:29516
+2026-12-09T08:43:38Z INFO  [call] call=70258 recording started port=29516
+2026-12-09T08:46:40Z WARN  [storage] /var/callvault/recordings at 83% (warn threshold 80%)
+2026-12-09T08:47:22Z INFO  [sip] re-INVITE call=70239 from=sbc-b session refresh media=10.20.0.12:21698
+2026-12-09T08:47:34Z INFO  [sip] INVITE call=70170 from=sbc-a ext=4132 media=10.20.0.11:21190
+2026-12-09T08:47:34Z INFO  [call] call=70170 recording started port=21190
+2026-12-09T08:47:52Z WARN  [rtp] call=70239 no packets for 30s on port 21696
+2026-12-09T08:47:52Z WARN  [call] call=70239 recording stopped reason=rtp_timeout duration=1830s
+2026-12-09T08:49:28Z INFO  [sip] BYE call=70381
+2026-12-09T08:49:28Z INFO  [call] call=70381 recording stopped reason=bye duration=1501s
+2026-12-09T08:49:43Z INFO  [sip] BYE call=70170
+2026-12-09T08:49:43Z INFO  [call] call=70170 recording stopped reason=bye duration=129s
+2026-12-09T08:50:27Z INFO  [sip] INVITE call=70192 from=sbc-a ext=4148 media=10.20.0.11:26790
+2026-12-09T08:50:27Z INFO  [call] call=70192 recording started port=26790
+2026-12-09T08:50:38Z INFO  [sip] INVITE call=70117 from=sbc-b ext=4128 media=10.20.0.12:28356
+2026-12-09T08:50:38Z INFO  [call] call=70117 recording started port=28356
+2026-12-09T08:53:07Z INFO  [sip] INVITE call=70157 from=sbc-b ext=4145 media=10.20.0.12:23796
+2026-12-09T08:53:07Z INFO  [call] call=70157 recording started port=23796
+2026-12-09T08:53:21Z INFO  [sip] BYE call=70117
+2026-12-09T08:53:21Z INFO  [call] call=70117 recording stopped reason=bye duration=163s
+2026-12-09T08:53:32Z INFO  [sip] INVITE call=70309 from=sbc-b ext=4110 media=10.20.0.12:20462
+2026-12-09T08:53:32Z INFO  [call] call=70309 recording started port=20462
+2026-12-09T08:54:02Z INFO  [sip] BYE call=70017
+2026-12-09T08:54:02Z INFO  [call] call=70017 recording stopped reason=bye duration=1296s
+2026-12-09T08:54:11Z INFO  [sip] INVITE call=70039 from=sbc-a ext=4144 media=10.20.0.11:23990
+2026-12-09T08:54:11Z INFO  [call] call=70039 recording started port=23990
+2026-12-09T08:54:30Z INFO  [sip] INVITE call=70219 from=sbc-b ext=4181 media=10.20.0.12:26282
+2026-12-09T08:54:30Z INFO  [call] call=70219 recording started port=26282
+2026-12-09T08:55:36Z INFO  [sip] INVITE call=70428 from=sbc-a ext=4110 media=10.20.0.11:21504
+2026-12-09T08:55:36Z INFO  [call] call=70428 recording started port=21504
+2026-12-09T08:55:42Z INFO  [sip] BYE call=70392
+2026-12-09T08:55:42Z INFO  [call] call=70392 recording stopped reason=bye duration=1068s
+2026-12-09T08:56:01Z INFO  [sip] INVITE call=70275 from=sbc-b ext=4155 media=10.20.0.12:21348
+2026-12-09T08:56:01Z INFO  [call] call=70275 recording started port=21348
+2026-12-09T08:57:30Z INFO  [sip] INVITE call=70462 from=sbc-a ext=4128 media=10.20.0.11:28428
+2026-12-09T08:57:30Z INFO  [call] call=70462 recording started port=28428
+2026-12-09T08:58:37Z INFO  [sip] INVITE call=70303 from=sbc-b ext=4135 media=10.20.0.12:20050
+2026-12-09T08:58:37Z INFO  [call] call=70303 recording started port=20050
+2026-12-09T08:58:41Z INFO  [sip] INVITE call=70326 from=sbc-a ext=4175 media=10.20.0.11:23322
+2026-12-09T08:58:41Z INFO  [call] call=70326 recording started port=23322
+2026-12-09T08:58:48Z INFO  [sip] INVITE call=70089 from=sbc-b ext=4168 media=10.20.0.12:25650
+2026-12-09T08:58:48Z INFO  [call] call=70089 recording started port=25650
+2026-12-09T08:58:51Z INFO  [sip] INVITE call=70125 from=sbc-b ext=4168 media=10.20.0.12:20768
+2026-12-09T08:58:51Z INFO  [call] call=70125 recording started port=20768
+2026-12-09T08:58:53Z WARN  [db] slow query 661 ms: INSERT INTO calls
+2026-12-09T09:00:04Z INFO  [sip] BYE call=70428
+2026-12-09T09:00:04Z INFO  [call] call=70428 recording stopped reason=bye duration=268s
+2026-12-09T09:01:34Z INFO  [sip] INVITE call=70413 from=sbc-b ext=4163 media=10.20.0.12:25354
+2026-12-09T09:01:34Z INFO  [call] call=70413 recording started port=25354
+2026-12-09T09:01:39Z INFO  [sip] INVITE call=70109 from=sbc-b ext=4175 media=10.20.0.12:26916
+2026-12-09T09:01:39Z INFO  [call] call=70109 recording started port=26916
+2026-12-09T09:01:54Z INFO  [sip] INVITE call=70005 from=sbc-a ext=4138 media=10.20.0.11:27762
+2026-12-09T09:01:54Z INFO  [call] call=70005 recording started port=27762
+2026-12-09T09:02:03Z INFO  [sip] INVITE call=70410 from=sbc-b ext=4119 media=10.20.0.12:25246
+2026-12-09T09:02:03Z INFO  [call] call=70410 recording started port=25246
+2026-12-09T09:02:42Z INFO  [sip] BYE call=70039
+2026-12-09T09:02:42Z INFO  [call] call=70039 recording stopped reason=bye duration=511s
+2026-12-09T09:03:27Z INFO  [sip] INVITE call=70302 from=sbc-b ext=4112 media=10.20.0.12:26266
+2026-12-09T09:03:27Z INFO  [call] call=70302 recording started port=26266
+2026-12-09T09:04:02Z INFO  [sip] BYE call=70422
+2026-12-09T09:04:02Z INFO  [call] call=70422 recording stopped reason=bye duration=3367s
+2026-12-09T09:04:03Z INFO  [sip] INVITE call=70274 from=sbc-b ext=4114 media=10.20.0.12:27954
+2026-12-09T09:04:03Z INFO  [call] call=70274 recording started port=27954
+2026-12-09T09:04:40Z INFO  [sip] BYE call=70413
+2026-12-09T09:04:40Z INFO  [call] call=70413 recording stopped reason=bye duration=186s
+2026-12-09T09:05:20Z INFO  [sip] INVITE call=70426 from=sbc-a ext=4153 media=10.20.0.11:24118
+2026-12-09T09:05:20Z INFO  [call] call=70426 recording started port=24118
+2026-12-09T09:05:22Z INFO  [sip] BYE call=70309
+2026-12-09T09:05:22Z INFO  [call] call=70309 recording stopped reason=bye duration=710s
+2026-12-09T09:05:36Z INFO  [sip] BYE call=70410
+2026-12-09T09:05:36Z INFO  [call] call=70410 recording stopped reason=bye duration=213s
+2026-12-09T09:06:21Z INFO  [sip] BYE call=70239
+2026-12-09T09:07:06Z INFO  [sip] BYE call=70192
+2026-12-09T09:07:06Z INFO  [call] call=70192 recording stopped reason=bye duration=999s
+2026-12-09T09:08:20Z WARN  [storage] /var/callvault/recordings at 83% (warn threshold 80%)
+2026-12-09T09:09:13Z INFO  [sip] BYE call=70258
+2026-12-09T09:09:13Z INFO  [call] call=70258 recording stopped reason=bye duration=1535s
+2026-12-09T09:12:20Z INFO  [sip] UPDATE call=70043 from=sbc-a session refresh
+2026-12-09T09:12:23Z INFO  [sip] INVITE call=70121 from=sbc-a ext=4111 media=10.20.0.11:28712
+2026-12-09T09:12:23Z INFO  [call] call=70121 recording started port=28712
+2026-12-09T09:12:24Z WARN  [sip] SIP retransmission call=70121 attempt=2
+2026-12-09T09:13:00Z INFO  [sip] UPDATE call=70138 from=sbc-a session refresh
+2026-12-09T09:13:25Z INFO  [sip] BYE call=70125
+2026-12-09T09:13:25Z INFO  [call] call=70125 recording stopped reason=bye duration=874s
+2026-12-09T09:13:29Z INFO  [sip] BYE call=70157
+2026-12-09T09:13:29Z INFO  [call] call=70157 recording stopped reason=bye duration=1222s
+2026-12-09T09:14:49Z INFO  [sip] BYE call=70109
+2026-12-09T09:14:49Z INFO  [call] call=70109 recording stopped reason=bye duration=790s
+2026-12-09T09:15:31Z INFO  [sip] BYE call=70274
+2026-12-09T09:15:31Z INFO  [call] call=70274 recording stopped reason=bye duration=688s
+2026-12-09T09:16:04Z INFO  [sip] INVITE call=70074 from=sbc-a ext=4141 media=10.20.0.11:27186
+2026-12-09T09:16:04Z INFO  [call] call=70074 recording started port=27186
+2026-12-09T09:19:19Z INFO  [sip] INVITE call=70360 from=sbc-b ext=4160 media=10.20.0.12:24634
+2026-12-09T09:19:19Z INFO  [call] call=70360 recording started port=24634
+2026-12-09T09:19:40Z INFO  [sip] BYE call=70138
+2026-12-09T09:19:40Z INFO  [call] call=70138 recording stopped reason=bye duration=2200s
+2026-12-09T09:20:51Z INFO  [sip] BYE call=70074
+2026-12-09T09:20:51Z INFO  [call] call=70074 recording stopped reason=bye duration=287s
+2026-12-09T09:21:13Z INFO  [sip] INVITE call=70283 from=sbc-a ext=4171 media=10.20.0.11:29532
+2026-12-09T09:21:13Z INFO  [call] call=70283 recording started port=29532
+2026-12-09T09:21:19Z INFO  [sip] BYE call=70089
+2026-12-09T09:21:19Z INFO  [call] call=70089 recording stopped reason=bye duration=1351s
+2026-12-09T09:21:53Z INFO  [sip] INVITE call=70207 from=sbc-a ext=4134 media=10.20.0.11:28878
+2026-12-09T09:21:53Z INFO  [call] call=70207 recording started port=28878
+2026-12-09T09:22:03Z INFO  [sip] BYE call=70303
+2026-12-09T09:22:03Z INFO  [call] call=70303 recording stopped reason=bye duration=1406s
+2026-12-09T09:22:43Z INFO  [sip] BYE call=70219
+2026-12-09T09:22:43Z INFO  [call] call=70219 recording stopped reason=bye duration=1693s
+2026-12-09T09:24:05Z INFO  [sip] BYE call=70275
+2026-12-09T09:24:05Z INFO  [call] call=70275 recording stopped reason=bye duration=1684s
+2026-12-09T09:25:32Z INFO  [sip] BYE call=70462
+2026-12-09T09:25:32Z INFO  [call] call=70462 recording stopped reason=bye duration=1682s
+2026-12-09T09:25:42Z INFO  [sip] INVITE call=70242 from=sbc-b ext=4114 media=10.20.0.12:21286
+2026-12-09T09:25:42Z INFO  [call] call=70242 recording started port=21286
+2026-12-09T09:25:44Z WARN  [db] slow query 624 ms: INSERT INTO calls
+2026-12-09T09:26:18Z INFO  [sip] INVITE call=70226 from=sbc-b ext=4152 media=10.20.0.12:29550
+2026-12-09T09:26:18Z INFO  [call] call=70226 recording started port=29550
+2026-12-09T09:26:37Z INFO  [sip] INVITE call=70135 from=sbc-a ext=4152 media=10.20.0.11:25046
+2026-12-09T09:26:37Z INFO  [call] call=70135 recording started port=25046
+2026-12-09T09:27:09Z INFO  [sip] INVITE call=70401 from=sbc-b ext=4116 media=10.20.0.12:24060
+2026-12-09T09:27:09Z INFO  [call] call=70401 recording started port=24060
+2026-12-09T09:28:13Z INFO  [sip] BYE call=70360
+2026-12-09T09:28:13Z INFO  [call] call=70360 recording stopped reason=bye duration=534s
+2026-12-09T09:28:41Z INFO  [sip] UPDATE call=70326 from=sbc-a session refresh
+2026-12-09T09:28:48Z INFO  [sip] BYE call=70005
+2026-12-09T09:28:48Z INFO  [call] call=70005 recording stopped reason=bye duration=1614s
+2026-12-09T09:28:48Z INFO  [sip] INVITE call=70148 from=sbc-b ext=4177 media=10.20.0.12:21866
+2026-12-09T09:28:48Z INFO  [call] call=70148 recording started port=21866
+2026-12-09T09:29:58Z INFO  [sip] INVITE call=70217 from=sbc-a ext=4139 media=10.20.0.11:23296
+2026-12-09T09:29:58Z INFO  [call] call=70217 recording started port=23296
+2026-12-09T09:30:00Z WARN  [storage] /var/callvault/recordings at 83% (warn threshold 80%)
+2026-12-09T09:30:19Z INFO  [sip] INVITE call=70127 from=sbc-a ext=4137 media=10.20.0.11:23060
+2026-12-09T09:30:19Z INFO  [call] call=70127 recording started port=23060
+2026-12-09T09:31:11Z INFO  [sip] INVITE call=70438 from=sbc-b ext=4146 media=10.20.0.12:21248
+2026-12-09T09:31:11Z INFO  [call] call=70438 recording started port=21248
+2026-12-09T09:31:39Z INFO  [sip] INVITE call=70144 from=sbc-a ext=4110 media=10.20.0.11:21944
+2026-12-09T09:31:39Z INFO  [call] call=70144 recording started port=21944
+2026-12-09T09:31:53Z INFO  [sip] BYE call=70135
+2026-12-09T09:31:53Z INFO  [call] call=70135 recording stopped reason=bye duration=316s
+2026-12-09T09:32:28Z INFO  [sip] INVITE call=70026 from=sbc-b ext=4161 media=10.20.0.12:26348
+2026-12-09T09:32:28Z INFO  [call] call=70026 recording started port=26348
+2026-12-09T09:32:58Z INFO  [sip] INVITE call=70132 from=sbc-b ext=4121 media=10.20.0.12:25028
+2026-12-09T09:32:58Z INFO  [call] call=70132 recording started port=25028
+2026-12-09T09:32:59Z WARN  [sip] SIP retransmission call=70132 attempt=2
+2026-12-09T09:33:27Z INFO  [sip] re-INVITE call=70302 from=sbc-b session refresh media=10.20.0.12:26266
+2026-12-09T09:35:20Z INFO  [sip] UPDATE call=70426 from=sbc-a session refresh
+2026-12-09T09:35:38Z INFO  [sip] BYE call=70043
+2026-12-09T09:35:38Z INFO  [call] call=70043 recording stopped reason=bye duration=3198s
+2026-12-09T09:35:38Z INFO  [sip] INVITE call=70356 from=sbc-a ext=4138 media=10.20.0.11:21736
+2026-12-09T09:35:38Z INFO  [call] call=70356 recording started port=21736
+2026-12-09T09:36:16Z INFO  [sip] INVITE call=70329 from=sbc-a ext=4183 media=10.20.0.11:25560
+2026-12-09T09:36:16Z INFO  [call] call=70329 recording started port=25560
+2026-12-09T09:36:26Z INFO  [sip] BYE call=70026
+2026-12-09T09:36:26Z INFO  [call] call=70026 recording stopped reason=bye duration=238s
+2026-12-09T09:37:34Z INFO  [sip] INVITE call=70461 from=sbc-a ext=4175 media=10.20.0.11:22566
+2026-12-09T09:37:34Z INFO  [call] call=70461 recording started port=22566
+2026-12-09T09:40:45Z INFO  [sip] BYE call=70242
+2026-12-09T09:40:45Z INFO  [call] call=70242 recording stopped reason=bye duration=903s
+2026-12-09T09:42:23Z INFO  [sip] UPDATE call=70121 from=sbc-a session refresh
+2026-12-09T09:42:47Z INFO  [sip] INVITE call=70080 from=sbc-b ext=4137 media=10.20.0.12:25292
+2026-12-09T09:42:47Z INFO  [call] call=70080 recording started port=25292
+2026-12-09T09:42:48Z WARN  [sip] SIP retransmission call=70080 attempt=2
+2026-12-09T09:43:04Z INFO  [sip] INVITE call=70102 from=sbc-a ext=4139 media=10.20.0.11:24984
+2026-12-09T09:43:04Z INFO  [call] call=70102 recording started port=24984
+2026-12-09T09:43:09Z INFO  [sip] BYE call=70401
+2026-12-09T09:43:09Z INFO  [call] call=70401 recording stopped reason=bye duration=960s
+2026-12-09T09:43:21Z INFO  [sip] BYE call=70217
+2026-12-09T09:43:21Z INFO  [call] call=70217 recording stopped reason=bye duration=803s
+2026-12-09T09:43:24Z INFO  [sip] BYE call=70127
+2026-12-09T09:43:24Z INFO  [call] call=70127 recording stopped reason=bye duration=785s
+2026-12-09T09:43:32Z INFO  [sip] INVITE call=70398 from=sbc-a ext=4105 media=10.20.0.11:26380
+2026-12-09T09:43:32Z INFO  [call] call=70398 recording started port=26380
+2026-12-09T09:44:43Z INFO  [sip] INVITE call=70193 from=sbc-b ext=4101 media=10.20.0.12:23894
+2026-12-09T09:44:43Z INFO  [call] call=70193 recording started port=23894
+2026-12-09T09:45:01Z INFO  [sip] INVITE call=70290 from=sbc-b ext=4125 media=10.20.0.12:25068
+2026-12-09T09:45:01Z INFO  [call] call=70290 recording started port=25068
+2026-12-09T09:45:30Z INFO  [sip] INVITE call=70057 from=sbc-a ext=4132 media=10.20.0.11:23050
+2026-12-09T09:45:30Z INFO  [call] call=70057 recording started port=23050
+2026-12-09T09:45:31Z WARN  [sip] SIP retransmission call=70057 attempt=2
+2026-12-09T09:46:14Z INFO  [sip] BYE call=70356
+2026-12-09T09:46:14Z INFO  [call] call=70356 recording stopped reason=bye duration=636s
+2026-12-09T09:47:33Z INFO  [sip] BYE call=70121
+2026-12-09T09:47:33Z INFO  [call] call=70121 recording stopped reason=bye duration=2110s
+2026-12-09T09:47:46Z WARN  [rtp] call=70326 no packets for 30s on port 23322
+2026-12-09T09:47:46Z WARN  [call] call=70326 recording stopped reason=rtp_timeout duration=2945s
+2026-12-09T09:48:29Z INFO  [sip] BYE call=70283
+2026-12-09T09:48:29Z INFO  [call] call=70283 recording stopped reason=bye duration=1636s
+2026-12-09T09:49:23Z INFO  [sip] BYE call=70207
+2026-12-09T09:49:23Z INFO  [call] call=70207 recording stopped reason=bye duration=1650s
+2026-12-09T09:50:02Z INFO  [sip] BYE call=70290
+2026-12-09T09:50:02Z INFO  [call] call=70290 recording stopped reason=bye duration=301s
+2026-12-09T09:50:02Z INFO  [sip] INVITE call=70451 from=sbc-b ext=4121 media=10.20.0.12:20162
+2026-12-09T09:50:02Z INFO  [call] call=70451 recording started port=20162
+2026-12-09T09:51:08Z INFO  [sip] BYE call=70329
+2026-12-09T09:51:08Z INFO  [call] call=70329 recording stopped reason=bye duration=892s
+2026-12-09T09:51:40Z WARN  [storage] /var/callvault/recordings at 83% (warn threshold 80%)
+2026-12-09T09:51:42Z INFO  [sip] INVITE call=70013 from=sbc-a ext=4133 media=10.20.0.11:27978
+2026-12-09T09:51:42Z INFO  [call] call=70013 recording started port=27978
+2026-12-09T09:51:56Z INFO  [sip] BYE call=70102
+2026-12-09T09:51:56Z INFO  [call] call=70102 recording stopped reason=bye duration=532s
+2026-12-09T09:51:58Z INFO  [sip] INVITE call=70137 from=sbc-b ext=4175 media=10.20.0.12:20920
+2026-12-09T09:51:58Z INFO  [call] call=70137 recording started port=20920
+2026-12-09T09:52:21Z INFO  [sip] INVITE call=70454 from=sbc-b ext=4185 media=10.20.0.12:27780
+2026-12-09T09:52:21Z INFO  [call] call=70454 recording started port=27780
+2026-12-09T09:52:22Z WARN  [sip] SIP retransmission call=70454 attempt=2
+2026-12-09T09:53:06Z INFO  [sip] BYE call=70144
+2026-12-09T09:53:06Z INFO  [call] call=70144 recording stopped reason=bye duration=1287s
+2026-12-09T09:53:12Z INFO  [sip] INVITE call=70037 from=sbc-a ext=4175 media=10.20.0.11:20674
+2026-12-09T09:53:12Z INFO  [call] call=70037 recording started port=20674
+2026-12-09T09:54:30Z INFO  [sip] BYE call=70454
+2026-12-09T09:54:30Z INFO  [call] call=70454 recording stopped reason=bye duration=129s
+2026-12-09T09:55:16Z INFO  [sip] BYE call=70148
+2026-12-09T09:55:16Z INFO  [call] call=70148 recording stopped reason=bye duration=1588s
+2026-12-09T09:55:23Z INFO  [sip] INVITE call=70291 from=sbc-a ext=4160 media=10.20.0.11:22078
+2026-12-09T09:55:23Z INFO  [call] call=70291 recording started port=22078
+2026-12-09T09:55:24Z INFO  [sip] INVITE call=70211 from=sbc-a ext=4186 media=10.20.0.11:29824
+2026-12-09T09:55:24Z INFO  [call] call=70211 recording started port=29824
+2026-12-09T09:55:25Z WARN  [sip] SIP retransmission call=70211 attempt=2
+2026-12-09T09:56:00Z INFO  [sip] BYE call=70132
+2026-12-09T09:56:00Z INFO  [call] call=70132 recording stopped reason=bye duration=1382s
+2026-12-09T09:56:18Z INFO  [sip] re-INVITE call=70226 from=sbc-b session refresh media=10.20.0.12:29552
+2026-12-09T09:56:30Z INFO  [sip] BYE call=70426
+2026-12-09T09:56:30Z INFO  [call] call=70426 recording stopped reason=bye duration=3070s
+2026-12-09T09:56:35Z INFO  [sip] BYE call=70461
+2026-12-09T09:56:35Z INFO  [call] call=70461 recording stopped reason=bye duration=1141s
+2026-12-09T09:56:44Z WARN  [rtp] call=70037 no packets for 30s on port 20674
+2026-12-09T09:56:44Z WARN  [call] call=70037 recording stopped reason=rtp_timeout duration=212s
+2026-12-09T09:56:48Z WARN  [rtp] call=70226 no packets for 30s on port 29550
+2026-12-09T09:56:48Z WARN  [call] call=70226 recording stopped reason=rtp_timeout duration=1830s
+2026-12-09T09:57:14Z INFO  [sip] BYE call=70438
+2026-12-09T09:57:14Z INFO  [call] call=70438 recording stopped reason=bye duration=1563s
+2026-12-09T09:57:16Z INFO  [sip] BYE call=70302
+2026-12-09T09:57:16Z INFO  [call] call=70302 recording stopped reason=bye duration=3229s
+2026-12-09T09:57:20Z INFO  [sip] INVITE call=70051 from=sbc-b ext=4179 media=10.20.0.12:26404
+2026-12-09T09:57:20Z INFO  [call] call=70051 recording started port=26404
+2026-12-09T09:57:37Z INFO  [sip] INVITE call=70444 from=sbc-b ext=4171 media=10.20.0.12:20468
+2026-12-09T09:57:37Z INFO  [call] call=70444 recording started port=20468
+2026-12-09T09:57:48Z INFO  [sip] INVITE call=70331 from=sbc-b ext=4171 media=10.20.0.12:23630
+2026-12-09T09:57:48Z INFO  [call] call=70331 recording started port=23630
+2026-12-09T09:57:56Z INFO  [sip] BYE call=70451
+2026-12-09T09:57:56Z INFO  [call] call=70451 recording stopped reason=bye duration=474s
+2026-12-09T09:59:24Z INFO  [sip] INVITE call=70229 from=sbc-b ext=4186 media=10.20.0.12:24618
+2026-12-09T09:59:24Z INFO  [call] call=70229 recording started port=24618
+2026-12-09T10:00:58Z INFO  [sip] BYE call=70057
+2026-12-09T10:00:58Z INFO  [call] call=70057 recording stopped reason=bye duration=928s
+2026-12-09T10:00:58Z INFO  [sip] BYE call=70193
+2026-12-09T10:00:58Z INFO  [call] call=70193 recording stopped reason=bye duration=975s
+2026-12-09T10:06:17Z INFO  [sip] BYE call=70137
+2026-12-09T10:06:17Z INFO  [call] call=70137 recording stopped reason=bye duration=859s
+2026-12-09T10:07:27Z INFO  [sip] BYE call=70398
+2026-12-09T10:07:27Z INFO  [call] call=70398 recording stopped reason=bye duration=1435s
+2026-12-09T10:07:37Z INFO  [sip] BYE call=70211
+2026-12-09T10:07:37Z INFO  [call] call=70211 recording stopped reason=bye duration=733s
+2026-12-09T10:07:42Z INFO  [sip] BYE call=70013
+2026-12-09T10:07:42Z INFO  [call] call=70013 recording stopped reason=bye duration=960s
+2026-12-09T10:09:22Z INFO  [sip] BYE call=70080
+2026-12-09T10:09:22Z INFO  [call] call=70080 recording stopped reason=bye duration=1595s
+2026-12-09T10:10:44Z INFO  [sip] BYE call=70226
+2026-12-09T10:11:37Z INFO  [sip] BYE call=70291
+2026-12-09T10:11:37Z INFO  [call] call=70291 recording stopped reason=bye duration=974s
+2026-12-09T10:13:20Z WARN  [storage] /var/callvault/recordings at 83% (warn threshold 80%)
+2026-12-09T10:16:53Z INFO  [sip] BYE call=70051
+2026-12-09T10:16:53Z INFO  [call] call=70051 recording stopped reason=bye duration=1173s
+2026-12-09T10:23:44Z INFO  [sip] BYE call=70331
+2026-12-09T10:23:44Z INFO  [call] call=70331 recording stopped reason=bye duration=1556s
+2026-12-09T10:27:37Z INFO  [sip] re-INVITE call=70444 from=sbc-b session refresh media=10.20.0.12:20476
+2026-12-09T10:28:07Z WARN  [rtp] call=70444 no packets for 30s on port 20468
+2026-12-09T10:28:07Z WARN  [call] call=70444 recording stopped reason=rtp_timeout duration=1830s
+2026-12-09T10:29:24Z INFO  [sip] re-INVITE call=70229 from=sbc-b session refresh media=10.20.0.12:24618
+2026-12-09T10:35:00Z WARN  [storage] /var/callvault/recordings at 83% (warn threshold 80%)
+2026-12-09T10:40:43Z WARN  [rtp] call=70229 no packets for 30s on port 24618
+2026-12-09T10:40:43Z WARN  [call] call=70229 recording stopped reason=rtp_timeout duration=2479s
+2026-12-09T10:56:40Z WARN  [storage] /var/callvault/recordings at 83% (warn threshold 80%)

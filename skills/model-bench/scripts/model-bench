@@ -4,6 +4,7 @@
     model-bench run MODEL [MODEL ...]   launch each model headless on every test
     model-bench next --model LABEL      in-session mode: the calling agent takes the tests itself
     model-bench report [--run ID]       rebuild the comparison report
+    model-bench regrade                 run the current checks again over stored results
     model-bench list                    show the tests, the launchers and the runs so far
 
 A MODEL is `launcher:model` (for example `claude:haiku`, `grok:gemini-4-neon`) or a
@@ -480,8 +481,11 @@ def render(rows, title):
                 if r.get("workspace") and path.is_file():
                     body = path.read_text(errors="replace").replace("</details>", "")
                     fence = "" if name.endswith(".md") else "```"
-                    out += [f"<details><summary>{r['label']}: {name}</summary>", "", fence, body.rstrip(), fence, "",
-                            "</details>", ""]
+                    if test == "prose":  # the writing is the result, so show it without a fold
+                        out += [f"### {r['label']}: {name}", "", body.rstrip(), ""]
+                    else:
+                        out += [f"<details><summary>{r['label']}: {name}</summary>", "", fence, body.rstrip(), fence,
+                                "", "</details>", ""]
     return "\n".join(out) + "\n"
 
 
@@ -511,6 +515,27 @@ def cmd_report(args):
         rows = list(latest.values())
     print(summary_table(rows))
     print(f"\nReport: {path}")
+
+
+def cmd_regrade(args):
+    """Run the current checks again over every stored workspace, after a grader changed."""
+    rows = load_rows()
+    changed = 0
+    for row in rows:
+        ws = Path(row.get("workspace") or "")
+        if not ws.is_dir() or not (TESTS_DIR / row["test"] / "check.py").exists():
+            continue
+        final = ws.parent / f"{row['test']}.final.md"
+        checks = grade(row["test"], ws, final.read_text() if final.exists() else "")
+        passed = sum(1 for c in checks if c["ok"])
+        changed += (passed, len(checks)) != (row["passed"], row["total"])
+        row.update(checks=checks, passed=passed, total=len(checks))
+    RESULTS.write_text("".join(json.dumps(row) + "\n" for row in rows))
+    for run in sorted({row["run"] for row in rows}):
+        mine = [row for row in rows if row["run"] == run]
+        (STORE / "runs" / run / "report.md").write_text(render(mine, f"Model benchmark run {run}"))
+    write_overall()
+    print(f"Regraded {len(rows)} results; {changed} scores changed.\nReport: {STORE / 'report.md'}")
 
 
 def cmd_list(args):
@@ -548,6 +573,7 @@ def main():
     rep = sub.add_parser("report", help="rebuild the comparison report")
     rep.add_argument("--run", help="only this run")
     rep.set_defaults(func=cmd_report)
+    sub.add_parser("regrade", help="run the current checks again over stored results").set_defaults(func=cmd_regrade)
     sub.add_parser("list", help="show tests, launchers and runs").set_defaults(func=cmd_list)
     args = parser.parse_args()
     args.func(args)

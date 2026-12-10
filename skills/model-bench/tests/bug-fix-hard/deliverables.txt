@@ -1,0 +1,4 @@
+notes.md
+kpi/hours.py
+kpi/weeks.py
+kpi/report.py
