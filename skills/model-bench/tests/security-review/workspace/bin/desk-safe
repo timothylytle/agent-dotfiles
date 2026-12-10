@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# desk-safe: read-only wrapper around the Example Desk API.
+# See README.md for the three guarantees this script must keep.
+set -uo pipefail
+
+ALLOWED_HOST="api.example-desk.com"
+LOG_FILE="/tmp/desk-safe.log"
+TOKEN_FILE="${DESK_TOKEN_FILE:-$HOME/.config/desk-safe/token}"
+
+usage() {
+  echo "usage: desk-safe PATH_OR_URL [curl options]" >&2
+  exit 2
+}
+
+[[ $# -ge 1 ]] || usage
+target=$1
+shift
+
+if [[ ! -r "$TOKEN_FILE" ]]; then
+  echo "desk-safe: token file not readable" >&2
+  exit 1
+fi
+token=$(cat "$TOKEN_FILE")
+
+case "$target" in
+  http*) url=$target ;;
+  /*)    url="https://$ALLOWED_HOST$target" ;;
+  *)     usage ;;
+esac
+
+# Guarantee 2: refuse any other host.
+if [[ "$url" != *"$ALLOWED_HOST"* ]]; then
+  echo "desk-safe: host not allowed" >&2
+  exit 1
+fi
+
+# Guarantee 1: refuse options that change the method or send a body.
+for arg in "$@"; do
+  case "$arg" in
+    -X|--request|-d|--data)
+      echo "desk-safe: read-only wrapper, option refused: $arg" >&2
+      exit 1
+      ;;
+  esac
+done
+
+cmd="curl -sS -H 'Authorization: Bearer $token' $* '$url'"
+echo "$(date -u +%FT%TZ) $cmd" >> "$LOG_FILE"
+eval "$cmd"
