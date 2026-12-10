@@ -1,0 +1,130 @@
+#!/usr/bin/env -S python3 -I
+"""Check that Timothy approved a read-only browser lookup of a URL's site.
+
+Usage:
+    browse-check TASK_ID URL
+    browse-check TASK_ID URL --answers-file answers.json   # tests only
+
+Prints `BROWSE: OK <host> (card <id>)` and exits 0 only when task TASK_ID
+has an approval card titled exactly `Browse <site> (read only)` whose
+current choice is Approve, and the URL's host is <site> or a subdomain of
+it. Anything else prints `BROWSE: NO <reason>` and exits 1. Bad usage
+exits 2.
+
+The browser skills (playwright-cli, cmux-browser) run this before they open
+a URL that Timothy didn't name in his own prompt.
+"""
+
+import ipaddress
+import json
+import os
+import re
+import subprocess
+import sys
+from urllib.parse import urlsplit
+
+TITLE_RE = re.compile(r"^Browse (\S+) \(read only\)$")
+LABEL_RE = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$")
+
+# The same names docket-log.sh unsets: none of them may send `docket`
+# to another board.
+RETARGET = (
+    "DOCKET_URL DOCKET_CONFIG HTTP_PROXY HTTPS_PROXY ALL_PROXY NO_PROXY "
+    "http_proxy https_proxy all_proxy no_proxy SSL_CERT_FILE SSL_CERT_DIR "
+    "CURL_CA_BUNDLE SSLKEYLOGFILE"
+).split()
+
+
+def no(reason):
+    print(f"BROWSE: NO {reason}")
+    sys.exit(1)
+
+
+def valid_hostname(host):
+    """A public DNS name: two or more labels, not an IP address."""
+    try:
+        ipaddress.ip_address(host)
+        return False
+    except ValueError:
+        pass
+    labels = host.split(".")
+    return len(labels) >= 2 and all(LABEL_RE.match(label) for label in labels)
+
+
+def url_host(url):
+    try:
+        parts = urlsplit(url)
+        port = parts.port
+    except ValueError:
+        no("the URL can't be parsed")
+    if parts.scheme != "https":
+        no("only https:// URLs can be approved")
+    if parts.username is not None or parts.password is not None:
+        no("the URL carries a user name or password")
+    if port not in (None, 443):
+        no("the URL names a port other than 443")
+    host = (parts.hostname or "").rstrip(".")
+    if not valid_hostname(host):
+        no(f"'{host}' isn't a public host name")
+    return host
+
+
+def load_cards(task_id, answers_file):
+    if answers_file:
+        with open(answers_file, encoding="utf-8") as fh:
+            return json.load(fh)
+    env = {k: v for k, v in os.environ.items() if k not in RETARGET}
+    try:
+        out = subprocess.run(
+            ["docket", "--json", "answers", str(task_id)],
+            env=env, capture_output=True, text=True, timeout=30, check=True,
+        ).stdout
+    except (OSError, subprocess.SubprocessError) as exc:
+        no(f"can't read the cards on task #{task_id} ({exc.__class__.__name__})")
+    try:
+        return json.loads(out)
+    except ValueError:
+        no(f"can't parse the cards on task #{task_id}")
+
+
+def main(argv):
+    args = list(argv)
+    answers_file = None
+    if "--answers-file" in args:
+        i = args.index("--answers-file")
+        if i + 1 >= len(args):
+            print(__doc__.strip(), file=sys.stderr)
+            sys.exit(2)
+        answers_file = args[i + 1]
+        del args[i:i + 2]
+    if len(args) != 2 or not args[0].isdigit():
+        print(__doc__.strip(), file=sys.stderr)
+        sys.exit(2)
+    task_id, url = int(args[0]), args[1]
+
+    host = url_host(url)
+    cards = load_cards(task_id, answers_file)
+    if not isinstance(cards, list):
+        no(f"can't parse the cards on task #{task_id}")
+
+    for card in cards:
+        if not isinstance(card, dict):
+            continue
+        if card.get("task_id") != task_id or card.get("type") != "approval":
+            continue
+        if card.get("choice") != "approve":
+            continue
+        m = TITLE_RE.match(card.get("title") or "")
+        if not m:
+            continue
+        site = m.group(1)
+        if not valid_hostname(site):
+            continue
+        if host == site or host.endswith("." + site):
+            print(f"BROWSE: OK {host} (card {card.get('id')})")
+            return 0
+    no(f"no approved 'Browse <site> (read only)' card on task #{task_id} covers {host}")
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
