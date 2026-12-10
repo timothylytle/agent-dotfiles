@@ -1,0 +1,278 @@
+2026-12-02T08:00:00Z INFO  [main] CallVault recorder 8.2.0 starting on rec-02
+2026-12-02T08:00:01Z INFO  [config] loaded /etc/callvault/recorder.conf
+2026-12-02T08:00:02Z INFO  [license] loaded /etc/callvault/license.key serial=CV-71550-A seats=200 expires=2026-11-01
+2026-12-02T08:00:02Z WARN  [license] license is past its expiry date; restricted mode is active
+2026-12-02T08:00:03Z INFO  [db] connected to postgres at db-01:5432
+2026-12-02T08:00:04Z INFO  [sip] listening on 0.0.0.0:5060
+2026-12-02T08:00:30Z INFO  [call] call=5001 ext=2118 recording started concurrent=3
+2026-12-02T08:00:34Z INFO  [call] call=4998 recording stopped duration=675s
+2026-12-02T08:00:39Z INFO  [call] call=5002 ext=2142 recording started concurrent=3
+2026-12-02T08:00:43Z INFO  [call] call=4999 recording stopped duration=373s
+2026-12-02T08:01:10Z INFO  [call] call=5003 ext=2196 recording started concurrent=3
+2026-12-02T08:01:27Z INFO  [call] call=5004 ext=2108 recording started concurrent=3
+2026-12-02T08:02:01Z INFO  [call] call=5005 ext=2187 recording started concurrent=4
+2026-12-02T08:02:12Z INFO  [call] call=5006 ext=2161 recording started concurrent=3
+2026-12-02T08:02:36Z INFO  [call] call=5007 ext=2239 recording started concurrent=5
+2026-12-02T08:02:40Z INFO  [call] call=5004 recording stopped duration=835s
+2026-12-02T08:03:00Z INFO  [call] call=5008 ext=2213 recording started concurrent=7
+2026-12-02T08:03:01Z WARN  [sip] SIP retransmission call=5008 attempt=2
+2026-12-02T08:03:18Z INFO  [call] call=5009 ext=2228 recording started concurrent=9
+2026-12-02T08:03:48Z ERROR [license] license check failed call=5010 ext=2209 concurrent=12 limit=10
+2026-12-02T08:03:48Z WARN  [call] call=5010 ext=2209 not recorded: License error
+2026-12-02T08:04:10Z ERROR [license] license check failed call=5011 ext=2105 concurrent=13 limit=10
+2026-12-02T08:04:10Z WARN  [call] call=5011 ext=2105 not recorded: License error
+2026-12-02T08:04:14Z INFO  [call] call=5008 recording stopped duration=342s
+2026-12-02T08:04:42Z ERROR [license] license check failed call=5012 ext=2249 concurrent=13 limit=10
+2026-12-02T08:04:42Z WARN  [call] call=5012 ext=2249 not recorded: License error
+2026-12-02T08:05:05Z ERROR [license] license check failed call=5013 ext=2133 concurrent=12 limit=10
+2026-12-02T08:05:05Z WARN  [call] call=5013 ext=2133 not recorded: License error
+2026-12-02T08:05:23Z ERROR [license] license check failed call=5014 ext=2247 concurrent=13 limit=10
+2026-12-02T08:05:23Z WARN  [call] call=5014 ext=2247 not recorded: License error
+2026-12-02T08:05:53Z ERROR [license] license check failed call=5015 ext=2119 concurrent=13 limit=10
+2026-12-02T08:05:53Z WARN  [call] call=5015 ext=2119 not recorded: License error
+2026-12-02T08:06:15Z ERROR [license] license check failed call=5016 ext=2237 concurrent=11 limit=10
+2026-12-02T08:06:15Z WARN  [call] call=5016 ext=2237 not recorded: License error
+2026-12-02T08:06:38Z ERROR [license] license check failed call=5017 ext=2166 concurrent=12 limit=10
+2026-12-02T08:06:38Z WARN  [call] call=5017 ext=2166 not recorded: License error
+2026-12-02T08:06:48Z ERROR [license] license check failed call=5018 ext=2216 concurrent=13 limit=10
+2026-12-02T08:06:48Z WARN  [call] call=5018 ext=2216 not recorded: License error
+2026-12-02T08:06:52Z INFO  [call] call=5015 recording stopped duration=622s
+2026-12-02T08:07:25Z ERROR [license] license check failed call=5019 ext=2169 concurrent=12 limit=10
+2026-12-02T08:07:25Z WARN  [call] call=5019 ext=2169 not recorded: License error
+2026-12-02T08:07:41Z ERROR [license] license check failed call=5020 ext=2124 concurrent=13 limit=10
+2026-12-02T08:07:41Z WARN  [call] call=5020 ext=2124 not recorded: License error
+2026-12-02T08:08:03Z ERROR [license] license check failed call=5021 ext=2162 concurrent=12 limit=10
+2026-12-02T08:08:03Z WARN  [call] call=5021 ext=2162 not recorded: License error
+2026-12-02T08:08:25Z ERROR [license] license check failed call=5022 ext=2177 concurrent=11 limit=10
+2026-12-02T08:08:25Z WARN  [call] call=5022 ext=2177 not recorded: License error
+2026-12-02T08:09:04Z INFO  [call] call=5023 ext=2119 recording started concurrent=10
+2026-12-02T08:09:22Z INFO  [call] call=5024 ext=2115 recording started concurrent=9
+2026-12-02T08:09:26Z INFO  [call] call=5021 recording stopped duration=767s
+2026-12-02T08:09:44Z INFO  [call] call=5025 ext=2196 recording started concurrent=7
+2026-12-02T08:10:09Z INFO  [call] call=5026 ext=2207 recording started concurrent=10
+2026-12-02T08:10:34Z ERROR [license] license check failed call=5027 ext=2256 concurrent=11 limit=10
+2026-12-02T08:10:34Z WARN  [call] call=5027 ext=2256 not recorded: License error
+2026-12-02T08:10:57Z ERROR [license] license check failed call=5028 ext=2148 concurrent=12 limit=10
+2026-12-02T08:10:57Z WARN  [call] call=5028 ext=2148 not recorded: License error
+2026-12-02T08:10:58Z WARN  [sip] SIP retransmission call=5028 attempt=2
+2026-12-02T08:11:06Z ERROR [license] license check failed call=5029 ext=2214 concurrent=11 limit=10
+2026-12-02T08:11:06Z WARN  [call] call=5029 ext=2214 not recorded: License error
+2026-12-02T08:11:10Z INFO  [call] call=5026 recording stopped duration=274s
+2026-12-02T08:11:25Z ERROR [license] license check failed call=5030 ext=2217 concurrent=12 limit=10
+2026-12-02T08:11:25Z WARN  [call] call=5030 ext=2217 not recorded: License error
+2026-12-02T08:12:02Z INFO  [call] call=5031 ext=2231 recording started concurrent=9
+2026-12-02T08:12:33Z INFO  [call] call=5032 ext=2192 recording started concurrent=10
+2026-12-02T08:13:10Z INFO  [call] call=5033 ext=2176 recording started concurrent=9
+2026-12-02T08:13:21Z INFO  [call] call=5034 ext=2100 recording started concurrent=8
+2026-12-02T08:13:52Z ERROR [license] license check failed call=5035 ext=2134 concurrent=11 limit=10
+2026-12-02T08:13:52Z WARN  [call] call=5035 ext=2134 not recorded: License error
+2026-12-02T08:14:27Z ERROR [license] license check failed call=5036 ext=2135 concurrent=13 limit=10
+2026-12-02T08:14:27Z WARN  [call] call=5036 ext=2135 not recorded: License error
+2026-12-02T08:14:31Z INFO  [call] call=5033 recording stopped duration=416s
+2026-12-02T08:14:36Z ERROR [license] license check failed call=5037 ext=2190 concurrent=13 limit=10
+2026-12-02T08:14:36Z WARN  [call] call=5037 ext=2190 not recorded: License error
+2026-12-02T08:14:57Z ERROR [license] license check failed call=5038 ext=2164 concurrent=12 limit=10
+2026-12-02T08:14:57Z WARN  [call] call=5038 ext=2164 not recorded: License error
+2026-12-02T08:15:37Z INFO  [call] call=5039 ext=2149 recording started concurrent=9
+2026-12-02T08:15:38Z WARN  [sip] SIP retransmission call=5039 attempt=2
+2026-12-02T08:16:05Z ERROR [license] license check failed call=5040 ext=2217 concurrent=12 limit=10
+2026-12-02T08:16:05Z WARN  [call] call=5040 ext=2217 not recorded: License error
+2026-12-02T08:16:25Z ERROR [license] license check failed call=5041 ext=2243 concurrent=13 limit=10
+2026-12-02T08:16:25Z WARN  [call] call=5041 ext=2243 not recorded: License error
+2026-12-02T08:16:38Z ERROR [license] license check failed call=5042 ext=2159 concurrent=11 limit=10
+2026-12-02T08:16:38Z WARN  [call] call=5042 ext=2159 not recorded: License error
+2026-12-02T08:17:05Z ERROR [license] license check failed call=5043 ext=2148 concurrent=13 limit=10
+2026-12-02T08:17:05Z WARN  [call] call=5043 ext=2148 not recorded: License error
+2026-12-02T08:17:09Z INFO  [call] call=5040 recording stopped duration=687s
+2026-12-02T08:17:27Z ERROR [license] license check failed call=5044 ext=2174 concurrent=13 limit=10
+2026-12-02T08:17:27Z WARN  [call] call=5044 ext=2174 not recorded: License error
+2026-12-02T08:17:29Z WARN  [db] slow query 647 ms: INSERT INTO calls
+2026-12-02T08:17:54Z ERROR [license] license check failed call=5045 ext=2252 concurrent=13 limit=10
+2026-12-02T08:17:54Z WARN  [call] call=5045 ext=2252 not recorded: License error
+2026-12-02T08:18:28Z INFO  [call] call=5046 ext=2238 recording started concurrent=10
+2026-12-02T08:18:41Z ERROR [license] license check failed call=5047 ext=2146 concurrent=11 limit=10
+2026-12-02T08:18:41Z WARN  [call] call=5047 ext=2146 not recorded: License error
+2026-12-02T08:19:02Z INFO  [call] call=5048 ext=2185 recording started concurrent=10
+2026-12-02T08:19:32Z INFO  [call] call=5049 ext=2243 recording started concurrent=7
+2026-12-02T08:20:11Z INFO  [call] call=5050 ext=2170 recording started concurrent=5
+2026-12-02T08:20:24Z INFO  [call] call=5051 ext=2117 recording started concurrent=6
+2026-12-02T08:20:47Z INFO  [call] call=5052 ext=2226 recording started concurrent=5
+2026-12-02T08:20:49Z WARN  [db] slow query 611 ms: INSERT INTO calls
+2026-12-02T08:21:21Z INFO  [call] call=5053 ext=2165 recording started concurrent=7
+2026-12-02T08:21:55Z INFO  [call] call=5054 ext=2184 recording started concurrent=4
+2026-12-02T08:21:56Z WARN  [sip] SIP retransmission call=5054 attempt=2
+2026-12-02T08:22:30Z INFO  [call] call=5055 ext=2205 recording started concurrent=5
+2026-12-02T08:22:46Z INFO  [call] call=5056 ext=2212 recording started concurrent=4
+2026-12-02T08:23:17Z INFO  [call] call=5057 ext=2145 recording started concurrent=5
+2026-12-02T08:23:21Z INFO  [call] call=5054 recording stopped duration=313s
+2026-12-02T08:23:31Z INFO  [call] call=5058 ext=2136 recording started concurrent=8
+2026-12-02T08:24:10Z INFO  [call] call=5059 ext=2243 recording started concurrent=5
+2026-12-02T08:24:20Z INFO  [call] call=5060 ext=2234 recording started concurrent=4
+2026-12-02T08:24:42Z INFO  [call] call=5061 ext=2220 recording started concurrent=3
+2026-12-02T08:25:11Z INFO  [call] call=5062 ext=2118 recording started concurrent=4
+2026-12-02T08:25:34Z INFO  [call] call=5063 ext=2138 recording started concurrent=3
+2026-12-02T08:25:58Z INFO  [call] call=5064 ext=2214 recording started concurrent=3
+2026-12-02T08:26:08Z INFO  [call] call=5065 ext=2155 recording started concurrent=6
+2026-12-02T08:26:38Z INFO  [call] call=5066 ext=2206 recording started concurrent=4
+2026-12-02T08:26:47Z INFO  [call] call=5067 ext=2111 recording started concurrent=3
+2026-12-02T08:27:17Z INFO  [call] call=5068 ext=2120 recording started concurrent=4
+2026-12-02T08:27:43Z INFO  [call] call=5069 ext=2199 recording started concurrent=3
+2026-12-02T08:28:15Z INFO  [call] call=5070 ext=2227 recording started concurrent=6
+2026-12-02T08:28:32Z INFO  [call] call=5071 ext=2238 recording started concurrent=5
+2026-12-02T08:28:52Z INFO  [call] call=5072 ext=2141 recording started concurrent=4
+2026-12-02T08:29:04Z INFO  [call] call=5073 ext=2165 recording started concurrent=3
+2026-12-02T08:29:39Z INFO  [call] call=5074 ext=2249 recording started concurrent=5
+2026-12-02T08:30:12Z INFO  [call] call=5075 ext=2201 recording started concurrent=6
+2026-12-02T08:30:30Z INFO  [call] call=5076 ext=2244 recording started concurrent=5
+2026-12-02T08:30:53Z INFO  [call] call=5077 ext=2152 recording started concurrent=7
+2026-12-02T08:30:57Z INFO  [call] call=5074 recording stopped duration=832s
+2026-12-02T08:31:22Z INFO  [call] call=5078 ext=2230 recording started concurrent=10
+2026-12-02T08:31:48Z ERROR [license] license check failed call=5079 ext=2246 concurrent=11 limit=10
+2026-12-02T08:31:48Z WARN  [call] call=5079 ext=2246 not recorded: License error
+2026-12-02T08:32:06Z INFO  [call] call=5080 ext=2119 recording started concurrent=8
+2026-12-02T08:32:30Z ERROR [license] license check failed call=5081 ext=2112 concurrent=11 limit=10
+2026-12-02T08:32:30Z WARN  [call] call=5081 ext=2112 not recorded: License error
+2026-12-02T08:33:04Z INFO  [call] call=5082 ext=2251 recording started concurrent=10
+2026-12-02T08:33:29Z INFO  [call] call=5083 ext=2184 recording started concurrent=8
+2026-12-02T08:34:03Z INFO  [call] call=5084 ext=2208 recording started concurrent=7
+2026-12-02T08:34:15Z INFO  [call] call=5085 ext=2221 recording started concurrent=10
+2026-12-02T08:34:53Z INFO  [call] call=5086 ext=2139 recording started concurrent=9
+2026-12-02T08:35:27Z ERROR [license] license check failed call=5087 ext=2161 concurrent=12 limit=10
+2026-12-02T08:35:27Z WARN  [call] call=5087 ext=2161 not recorded: License error
+2026-12-02T08:35:41Z ERROR [license] license check failed call=5088 ext=2247 concurrent=13 limit=10
+2026-12-02T08:35:41Z WARN  [call] call=5088 ext=2247 not recorded: License error
+2026-12-02T08:36:02Z ERROR [license] license check failed call=5089 ext=2128 concurrent=12 limit=10
+2026-12-02T08:36:02Z WARN  [call] call=5089 ext=2128 not recorded: License error
+2026-12-02T08:36:18Z INFO  [call] call=5090 ext=2128 recording started concurrent=9
+2026-12-02T08:36:40Z INFO  [call] call=5091 ext=2191 recording started concurrent=8
+2026-12-02T08:36:42Z WARN  [db] slow query 611 ms: INSERT INTO calls
+2026-12-02T08:37:08Z INFO  [call] call=5092 ext=2202 recording started concurrent=9
+2026-12-02T08:37:39Z INFO  [call] call=5093 ext=2130 recording started concurrent=10
+2026-12-02T08:37:51Z ERROR [license] license check failed call=5094 ext=2228 concurrent=11 limit=10
+2026-12-02T08:37:51Z WARN  [call] call=5094 ext=2228 not recorded: License error
+2026-12-02T08:38:04Z INFO  [call] call=5095 ext=2189 recording started concurrent=9
+2026-12-02T08:38:21Z INFO  [call] call=5096 ext=2196 recording started concurrent=7
+2026-12-02T08:38:52Z INFO  [call] call=5097 ext=2185 recording started concurrent=6
+2026-12-02T08:38:54Z WARN  [db] slow query 663 ms: INSERT INTO calls
+2026-12-02T08:39:07Z INFO  [call] call=5098 ext=2202 recording started concurrent=3
+2026-12-02T08:39:11Z INFO  [call] call=5095 recording stopped duration=126s
+2026-12-02T08:39:19Z INFO  [call] call=5099 ext=2199 recording started concurrent=4
+2026-12-02T08:39:34Z INFO  [call] call=5100 ext=2195 recording started concurrent=3
+2026-12-02T08:40:08Z INFO  [call] call=5101 ext=2205 recording started concurrent=3
+2026-12-02T08:40:29Z INFO  [call] call=5102 ext=2245 recording started concurrent=4
+2026-12-02T08:40:33Z INFO  [call] call=5099 recording stopped duration=224s
+2026-12-02T08:41:08Z INFO  [call] call=5103 ext=2158 recording started concurrent=3
+2026-12-02T08:41:24Z INFO  [call] call=5104 ext=2230 recording started concurrent=3
+2026-12-02T08:41:50Z INFO  [call] call=5105 ext=2144 recording started concurrent=4
+2026-12-02T08:42:29Z INFO  [call] call=5106 ext=2240 recording started concurrent=3
+2026-12-02T08:42:43Z INFO  [call] call=5107 ext=2191 recording started concurrent=5
+2026-12-02T08:42:59Z INFO  [call] call=5108 ext=2242 recording started concurrent=3
+2026-12-02T08:43:18Z INFO  [call] call=5109 ext=2242 recording started concurrent=3
+2026-12-02T08:43:56Z INFO  [call] call=5110 ext=2136 recording started concurrent=4
+2026-12-02T08:44:00Z INFO  [call] call=5107 recording stopped duration=814s
+2026-12-02T08:44:23Z INFO  [call] call=5111 ext=2181 recording started concurrent=3
+2026-12-02T08:45:02Z INFO  [call] call=5112 ext=2122 recording started concurrent=4
+2026-12-02T08:45:35Z INFO  [call] call=5113 ext=2242 recording started concurrent=6
+2026-12-02T08:46:03Z INFO  [call] call=5114 ext=2228 recording started concurrent=9
+2026-12-02T08:46:36Z ERROR [license] license check failed call=5115 ext=2116 concurrent=12 limit=10
+2026-12-02T08:46:36Z WARN  [call] call=5115 ext=2116 not recorded: License error
+2026-12-02T08:46:37Z WARN  [sip] SIP retransmission call=5115 attempt=2
+2026-12-02T08:46:54Z ERROR [license] license check failed call=5116 ext=2213 concurrent=13 limit=10
+2026-12-02T08:46:54Z WARN  [call] call=5116 ext=2213 not recorded: License error
+2026-12-02T08:47:32Z ERROR [license] license check failed call=5117 ext=2221 concurrent=13 limit=10
+2026-12-02T08:47:32Z WARN  [call] call=5117 ext=2221 not recorded: License error
+2026-12-02T08:47:43Z ERROR [license] license check failed call=5118 ext=2217 concurrent=13 limit=10
+2026-12-02T08:47:43Z WARN  [call] call=5118 ext=2217 not recorded: License error
+2026-12-02T08:47:44Z WARN  [sip] SIP retransmission call=5118 attempt=2
+2026-12-02T08:48:20Z ERROR [license] license check failed call=5119 ext=2241 concurrent=13 limit=10
+2026-12-02T08:48:20Z WARN  [call] call=5119 ext=2241 not recorded: License error
+2026-12-02T08:48:24Z INFO  [call] call=5116 recording stopped duration=475s
+2026-12-02T08:48:40Z ERROR [license] license check failed call=5120 ext=2160 concurrent=12 limit=10
+2026-12-02T08:48:40Z WARN  [call] call=5120 ext=2160 not recorded: License error
+2026-12-02T08:48:41Z WARN  [sip] SIP retransmission call=5120 attempt=2
+2026-12-02T08:49:07Z ERROR [license] license check failed call=5121 ext=2199 concurrent=13 limit=10
+2026-12-02T08:49:07Z WARN  [call] call=5121 ext=2199 not recorded: License error
+2026-12-02T08:49:20Z ERROR [license] license check failed call=5122 ext=2230 concurrent=13 limit=10
+2026-12-02T08:49:20Z WARN  [call] call=5122 ext=2230 not recorded: License error
+2026-12-02T08:49:48Z ERROR [license] license check failed call=5123 ext=2147 concurrent=13 limit=10
+2026-12-02T08:49:48Z WARN  [call] call=5123 ext=2147 not recorded: License error
+2026-12-02T08:50:18Z ERROR [license] license check failed call=5124 ext=2128 concurrent=11 limit=10
+2026-12-02T08:50:18Z WARN  [call] call=5124 ext=2128 not recorded: License error
+2026-12-02T08:50:27Z ERROR [license] license check failed call=5125 ext=2206 concurrent=12 limit=10
+2026-12-02T08:50:27Z WARN  [call] call=5125 ext=2206 not recorded: License error
+2026-12-02T08:50:47Z ERROR [license] license check failed call=5126 ext=2189 concurrent=13 limit=10
+2026-12-02T08:50:47Z WARN  [call] call=5126 ext=2189 not recorded: License error
+2026-12-02T08:51:06Z ERROR [license] license check failed call=5127 ext=2100 concurrent=13 limit=10
+2026-12-02T08:51:06Z WARN  [call] call=5127 ext=2100 not recorded: License error
+2026-12-02T08:51:08Z WARN  [db] slow query 639 ms: INSERT INTO calls
+2026-12-02T08:51:20Z ERROR [license] license check failed call=5128 ext=2202 concurrent=13 limit=10
+2026-12-02T08:51:20Z WARN  [call] call=5128 ext=2202 not recorded: License error
+2026-12-02T08:51:45Z ERROR [license] license check failed call=5129 ext=2240 concurrent=11 limit=10
+2026-12-02T08:51:45Z WARN  [call] call=5129 ext=2240 not recorded: License error
+2026-12-02T08:52:03Z ERROR [license] license check failed call=5130 ext=2244 concurrent=12 limit=10
+2026-12-02T08:52:03Z WARN  [call] call=5130 ext=2244 not recorded: License error
+2026-12-02T08:52:31Z ERROR [license] license check failed call=5131 ext=2241 concurrent=13 limit=10
+2026-12-02T08:52:31Z WARN  [call] call=5131 ext=2241 not recorded: License error
+2026-12-02T08:52:47Z ERROR [license] license check failed call=5132 ext=2136 concurrent=13 limit=10
+2026-12-02T08:52:47Z WARN  [call] call=5132 ext=2136 not recorded: License error
+2026-12-02T08:53:01Z ERROR [license] license check failed call=5133 ext=2260 concurrent=12 limit=10
+2026-12-02T08:53:01Z WARN  [call] call=5133 ext=2260 not recorded: License error
+2026-12-02T08:53:21Z ERROR [license] license check failed call=5134 ext=2133 concurrent=13 limit=10
+2026-12-02T08:53:21Z WARN  [call] call=5134 ext=2133 not recorded: License error
+2026-12-02T08:53:56Z ERROR [license] license check failed call=5135 ext=2104 concurrent=11 limit=10
+2026-12-02T08:53:56Z WARN  [call] call=5135 ext=2104 not recorded: License error
+2026-12-02T08:54:29Z ERROR [license] license check failed call=5136 ext=2118 concurrent=13 limit=10
+2026-12-02T08:54:29Z WARN  [call] call=5136 ext=2118 not recorded: License error
+2026-12-02T08:54:40Z ERROR [license] license check failed call=5137 ext=2212 concurrent=13 limit=10
+2026-12-02T08:54:40Z WARN  [call] call=5137 ext=2212 not recorded: License error
+2026-12-02T08:55:16Z ERROR [license] license check failed call=5138 ext=2101 concurrent=13 limit=10
+2026-12-02T08:55:16Z WARN  [call] call=5138 ext=2101 not recorded: License error
+2026-12-02T08:55:29Z ERROR [license] license check failed call=5139 ext=2154 concurrent=13 limit=10
+2026-12-02T08:55:29Z WARN  [call] call=5139 ext=2154 not recorded: License error
+2026-12-02T08:55:53Z INFO  [call] call=5140 ext=2107 recording started concurrent=10
+2026-12-02T08:56:10Z INFO  [call] call=5141 ext=2202 recording started concurrent=7
+2026-12-02T08:56:14Z INFO  [call] call=5138 recording stopped duration=273s
+2026-12-02T08:56:44Z INFO  [call] call=5142 ext=2128 recording started concurrent=6
+2026-12-02T08:56:55Z INFO  [call] call=5143 ext=2131 recording started concurrent=4
+2026-12-02T08:57:13Z INFO  [call] call=5144 ext=2221 recording started concurrent=5
+2026-12-02T08:57:44Z INFO  [call] call=5145 ext=2211 recording started concurrent=4
+2026-12-02T08:57:53Z INFO  [call] call=5146 ext=2207 recording started concurrent=5
+2026-12-02T08:58:19Z INFO  [call] call=5147 ext=2197 recording started concurrent=7
+2026-12-02T08:58:20Z WARN  [sip] SIP retransmission call=5147 attempt=2
+2026-12-02T08:58:35Z INFO  [call] call=5148 ext=2180 recording started concurrent=9
+2026-12-02T08:58:47Z ERROR [license] license check failed call=5149 ext=2230 concurrent=11 limit=10
+2026-12-02T08:58:47Z WARN  [call] call=5149 ext=2230 not recorded: License error
+2026-12-02T08:59:18Z INFO  [call] call=5150 ext=2183 recording started concurrent=10
+2026-12-02T08:59:30Z INFO  [call] call=5151 ext=2153 recording started concurrent=7
+2026-12-02T08:59:31Z WARN  [sip] SIP retransmission call=5151 attempt=2
+2026-12-02T08:59:50Z INFO  [call] call=5152 ext=2250 recording started concurrent=9
+2026-12-02T09:00:20Z INFO  [call] call=5153 ext=2129 recording started concurrent=10
+2026-12-02T09:00:50Z ERROR [license] license check failed call=5154 ext=2166 concurrent=11 limit=10
+2026-12-02T09:00:50Z WARN  [call] call=5154 ext=2166 not recorded: License error
+2026-12-02T09:00:54Z INFO  [call] call=5151 recording stopped duration=512s
+2026-12-02T09:01:27Z INFO  [call] call=5155 ext=2246 recording started concurrent=10
+2026-12-02T09:01:40Z ERROR [license] license check failed call=5156 ext=2224 concurrent=11 limit=10
+2026-12-02T09:01:40Z WARN  [call] call=5156 ext=2224 not recorded: License error
+2026-12-02T09:02:16Z ERROR [license] license check failed call=5157 ext=2225 concurrent=12 limit=10
+2026-12-02T09:02:16Z WARN  [call] call=5157 ext=2225 not recorded: License error
+2026-12-02T09:02:20Z INFO  [call] call=5154 recording stopped duration=214s
+2026-12-02T09:02:43Z ERROR [license] license check failed call=5158 ext=2192 concurrent=13 limit=10
+2026-12-02T09:02:43Z WARN  [call] call=5158 ext=2192 not recorded: License error
+2026-12-02T09:03:10Z ERROR [license] license check failed call=5159 ext=2248 concurrent=13 limit=10
+2026-12-02T09:03:10Z WARN  [call] call=5159 ext=2248 not recorded: License error
+2026-12-02T09:03:14Z INFO  [call] call=5156 recording stopped duration=329s
+2026-12-02T09:03:41Z ERROR [license] license check failed call=5160 ext=2134 concurrent=13 limit=10
+2026-12-02T09:03:41Z WARN  [call] call=5160 ext=2134 not recorded: License error
+2026-12-02T09:04:12Z ERROR [license] license check failed call=5161 ext=2234 concurrent=13 limit=10
+2026-12-02T09:04:12Z WARN  [call] call=5161 ext=2234 not recorded: License error
+2026-12-02T09:04:25Z INFO  [call] call=5162 ext=2242 recording started concurrent=10
+2026-12-02T09:04:56Z INFO  [call] call=5163 ext=2219 recording started concurrent=9
+2026-12-02T09:05:34Z INFO  [call] call=5164 ext=2153 recording started concurrent=6
+2026-12-02T09:05:51Z INFO  [call] call=5165 ext=2211 recording started concurrent=7
+2026-12-02T09:06:29Z INFO  [call] call=5166 ext=2161 recording started concurrent=9
+2026-12-02T09:07:07Z INFO  [call] call=5167 ext=2204 recording started concurrent=8
+2026-12-02T09:07:29Z INFO  [call] call=5168 ext=2216 recording started concurrent=9
+2026-12-02T09:08:04Z ERROR [license] license check failed call=5169 ext=2161 concurrent=12 limit=10
+2026-12-02T09:08:04Z WARN  [call] call=5169 ext=2161 not recorded: License error
+2026-12-02T09:08:20Z INFO  [call] call=5170 ext=2144 recording started concurrent=10
+2026-12-02T09:08:24Z INFO  [call] call=5167 recording stopped duration=755s

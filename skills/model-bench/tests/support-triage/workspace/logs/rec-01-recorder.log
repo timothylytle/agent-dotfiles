@@ -1,0 +1,208 @@
+2026-12-02T08:00:00Z INFO  [main] CallVault recorder 8.2.0 starting on rec-01
+2026-12-02T08:00:01Z INFO  [config] loaded /etc/callvault/recorder.conf
+2026-12-02T08:00:02Z INFO  [license] loaded /etc/callvault/license.key serial=CV-88104-B seats=200 expires=2027-11-30
+2026-12-02T08:00:03Z INFO  [db] connected to postgres at db-01:5432
+2026-12-02T08:00:04Z INFO  [sip] listening on 0.0.0.0:5060
+2026-12-02T08:00:20Z INFO  [call] call=1001 ext=2242 recording started concurrent=7
+2026-12-02T08:00:23Z WARN  [storage] /var/callvault/recordings at 81% (warn threshold 80%)
+2026-12-02T08:00:48Z INFO  [call] call=1002 ext=2125 recording started concurrent=10
+2026-12-02T08:01:21Z INFO  [call] call=1003 ext=2239 recording started concurrent=9
+2026-12-02T08:01:46Z INFO  [call] call=1004 ext=2158 recording started concurrent=6
+2026-12-02T08:02:15Z INFO  [call] call=1005 ext=2145 recording started concurrent=7
+2026-12-02T08:02:43Z INFO  [call] call=1006 ext=2236 recording started concurrent=5
+2026-12-02T08:03:09Z INFO  [call] call=1007 ext=2112 recording started concurrent=4
+2026-12-02T08:03:26Z INFO  [call] call=1008 ext=2100 recording started concurrent=3
+2026-12-02T08:03:28Z WARN  [db] slow query 644 ms: INSERT INTO calls
+2026-12-02T08:03:54Z INFO  [call] call=1009 ext=2220 recording started concurrent=3
+2026-12-02T08:04:23Z INFO  [call] call=1010 ext=2116 recording started concurrent=3
+2026-12-02T08:04:42Z INFO  [call] call=1011 ext=2234 recording started concurrent=4
+2026-12-02T08:05:06Z INFO  [call] call=1012 ext=2169 recording started concurrent=3
+2026-12-02T08:05:18Z INFO  [call] call=1013 ext=2236 recording started concurrent=3
+2026-12-02T08:05:54Z INFO  [call] call=1014 ext=2194 recording started concurrent=4
+2026-12-02T08:06:07Z INFO  [call] call=1015 ext=2112 recording started concurrent=7
+2026-12-02T08:06:17Z INFO  [call] call=1016 ext=2163 recording started concurrent=4
+2026-12-02T08:06:28Z INFO  [call] call=1017 ext=2236 recording started concurrent=3
+2026-12-02T08:06:38Z INFO  [call] call=1018 ext=2228 recording started concurrent=5
+2026-12-02T08:06:53Z INFO  [call] call=1019 ext=2171 recording started concurrent=3
+2026-12-02T08:07:10Z INFO  [call] call=1020 ext=2162 recording started concurrent=5
+2026-12-02T08:07:27Z INFO  [call] call=1021 ext=2153 recording started concurrent=4
+2026-12-02T08:07:31Z INFO  [call] call=1018 recording stopped duration=80s
+2026-12-02T08:07:53Z INFO  [call] call=1022 ext=2206 recording started concurrent=5
+2026-12-02T08:08:30Z INFO  [call] call=1023 ext=2209 recording started concurrent=3
+2026-12-02T08:08:57Z INFO  [call] call=1024 ext=2232 recording started concurrent=3
+2026-12-02T08:09:08Z INFO  [call] call=1025 ext=2159 recording started concurrent=3
+2026-12-02T08:09:19Z INFO  [call] call=1026 ext=2124 recording started concurrent=3
+2026-12-02T08:09:51Z INFO  [call] call=1027 ext=2244 recording started concurrent=3
+2026-12-02T08:10:12Z INFO  [call] call=1028 ext=2186 recording started concurrent=6
+2026-12-02T08:10:45Z INFO  [call] call=1029 ext=2216 recording started concurrent=8
+2026-12-02T08:10:55Z INFO  [call] call=1030 ext=2149 recording started concurrent=10
+2026-12-02T08:11:14Z INFO  [call] call=1031 ext=2217 recording started concurrent=11
+2026-12-02T08:11:32Z INFO  [call] call=1032 ext=2210 recording started concurrent=10
+2026-12-02T08:11:48Z INFO  [call] call=1033 ext=2173 recording started concurrent=13
+2026-12-02T08:12:12Z INFO  [call] call=1034 ext=2217 recording started concurrent=12
+2026-12-02T08:12:13Z WARN  [sip] SIP retransmission call=1034 attempt=2
+2026-12-02T08:12:38Z INFO  [call] call=1035 ext=2126 recording started concurrent=10
+2026-12-02T08:13:18Z INFO  [call] call=1036 ext=2140 recording started concurrent=12
+2026-12-02T08:13:20Z WARN  [db] slow query 648 ms: INSERT INTO calls
+2026-12-02T08:13:53Z INFO  [call] call=1037 ext=2160 recording started concurrent=13
+2026-12-02T08:14:13Z INFO  [call] call=1038 ext=2107 recording started concurrent=13
+2026-12-02T08:14:34Z INFO  [call] call=1039 ext=2142 recording started concurrent=13
+2026-12-02T08:14:44Z INFO  [call] call=1040 ext=2195 recording started concurrent=13
+2026-12-02T08:15:18Z INFO  [call] call=1041 ext=2161 recording started concurrent=12
+2026-12-02T08:15:36Z INFO  [call] call=1042 ext=2197 recording started concurrent=9
+2026-12-02T08:15:39Z WARN  [storage] /var/callvault/recordings at 81% (warn threshold 80%)
+2026-12-02T08:15:54Z INFO  [call] call=1043 ext=2234 recording started concurrent=10
+2026-12-02T08:16:21Z INFO  [call] call=1044 ext=2138 recording started concurrent=11
+2026-12-02T08:16:42Z INFO  [call] call=1045 ext=2104 recording started concurrent=10
+2026-12-02T08:17:19Z INFO  [call] call=1046 ext=2234 recording started concurrent=9
+2026-12-02T08:17:55Z INFO  [call] call=1047 ext=2138 recording started concurrent=8
+2026-12-02T08:18:23Z INFO  [call] call=1048 ext=2106 recording started concurrent=7
+2026-12-02T08:19:01Z INFO  [call] call=1049 ext=2254 recording started concurrent=4
+2026-12-02T08:19:33Z INFO  [call] call=1050 ext=2165 recording started concurrent=5
+2026-12-02T08:20:07Z INFO  [call] call=1051 ext=2241 recording started concurrent=3
+2026-12-02T08:20:24Z INFO  [call] call=1052 ext=2259 recording started concurrent=5
+2026-12-02T08:20:26Z WARN  [db] slow query 632 ms: INSERT INTO calls
+2026-12-02T08:21:00Z INFO  [call] call=1053 ext=2209 recording started concurrent=7
+2026-12-02T08:21:04Z INFO  [call] call=1050 recording stopped duration=613s
+2026-12-02T08:21:14Z INFO  [call] call=1054 ext=2233 recording started concurrent=4
+2026-12-02T08:21:53Z INFO  [call] call=1055 ext=2239 recording started concurrent=7
+2026-12-02T08:22:18Z INFO  [call] call=1056 ext=2185 recording started concurrent=4
+2026-12-02T08:22:45Z INFO  [call] call=1057 ext=2226 recording started concurrent=7
+2026-12-02T08:23:19Z INFO  [call] call=1058 ext=2142 recording started concurrent=6
+2026-12-02T08:23:31Z INFO  [call] call=1059 ext=2175 recording started concurrent=9
+2026-12-02T08:23:53Z INFO  [call] call=1060 ext=2115 recording started concurrent=10
+2026-12-02T08:24:09Z INFO  [call] call=1061 ext=2153 recording started concurrent=9
+2026-12-02T08:24:41Z INFO  [call] call=1062 ext=2249 recording started concurrent=8
+2026-12-02T08:25:13Z INFO  [call] call=1063 ext=2131 recording started concurrent=10
+2026-12-02T08:25:15Z WARN  [db] slow query 699 ms: INSERT INTO calls
+2026-12-02T08:25:51Z INFO  [call] call=1064 ext=2246 recording started concurrent=13
+2026-12-02T08:26:01Z INFO  [call] call=1065 ext=2153 recording started concurrent=11
+2026-12-02T08:26:04Z WARN  [storage] /var/callvault/recordings at 81% (warn threshold 80%)
+2026-12-02T08:26:25Z INFO  [call] call=1066 ext=2202 recording started concurrent=10
+2026-12-02T08:26:39Z INFO  [call] call=1067 ext=2217 recording started concurrent=8
+2026-12-02T08:26:56Z INFO  [call] call=1068 ext=2229 recording started concurrent=6
+2026-12-02T08:27:12Z INFO  [call] call=1069 ext=2188 recording started concurrent=7
+2026-12-02T08:27:48Z INFO  [call] call=1070 ext=2164 recording started concurrent=10
+2026-12-02T08:28:09Z INFO  [call] call=1071 ext=2130 recording started concurrent=12
+2026-12-02T08:28:33Z INFO  [call] call=1072 ext=2157 recording started concurrent=9
+2026-12-02T08:28:53Z INFO  [call] call=1073 ext=2226 recording started concurrent=10
+2026-12-02T08:29:27Z INFO  [call] call=1074 ext=2140 recording started concurrent=12
+2026-12-02T08:29:44Z INFO  [call] call=1075 ext=2243 recording started concurrent=11
+2026-12-02T08:30:22Z INFO  [call] call=1076 ext=2117 recording started concurrent=12
+2026-12-02T08:30:32Z INFO  [call] call=1077 ext=2247 recording started concurrent=13
+2026-12-02T08:30:57Z INFO  [call] call=1078 ext=2103 recording started concurrent=10
+2026-12-02T08:31:10Z INFO  [call] call=1079 ext=2197 recording started concurrent=7
+2026-12-02T08:31:20Z INFO  [call] call=1080 ext=2216 recording started concurrent=6
+2026-12-02T08:31:22Z WARN  [db] slow query 663 ms: INSERT INTO calls
+2026-12-02T08:31:46Z INFO  [call] call=1081 ext=2257 recording started concurrent=5
+2026-12-02T08:32:25Z INFO  [call] call=1082 ext=2130 recording started concurrent=3
+2026-12-02T08:32:29Z INFO  [call] call=1079 recording stopped duration=229s
+2026-12-02T08:32:38Z INFO  [call] call=1083 ext=2103 recording started concurrent=3
+2026-12-02T08:32:42Z INFO  [call] call=1080 recording stopped duration=56s
+2026-12-02T08:32:56Z INFO  [call] call=1084 ext=2195 recording started concurrent=3
+2026-12-02T08:33:13Z INFO  [call] call=1085 ext=2219 recording started concurrent=3
+2026-12-02T08:33:17Z INFO  [call] call=1082 recording stopped duration=122s
+2026-12-02T08:33:25Z INFO  [call] call=1086 ext=2236 recording started concurrent=3
+2026-12-02T08:33:47Z INFO  [call] call=1087 ext=2202 recording started concurrent=3
+2026-12-02T08:34:10Z INFO  [call] call=1088 ext=2215 recording started concurrent=3
+2026-12-02T08:34:44Z INFO  [call] call=1089 ext=2101 recording started concurrent=6
+2026-12-02T08:34:47Z WARN  [storage] /var/callvault/recordings at 81% (warn threshold 80%)
+2026-12-02T08:35:16Z INFO  [call] call=1090 ext=2141 recording started concurrent=8
+2026-12-02T08:35:17Z WARN  [sip] SIP retransmission call=1090 attempt=2
+2026-12-02T08:35:31Z INFO  [call] call=1091 ext=2228 recording started concurrent=11
+2026-12-02T08:35:51Z INFO  [call] call=1092 ext=2145 recording started concurrent=12
+2026-12-02T08:36:07Z INFO  [call] call=1093 ext=2203 recording started concurrent=9
+2026-12-02T08:36:46Z INFO  [call] call=1094 ext=2114 recording started concurrent=10
+2026-12-02T08:36:50Z INFO  [call] call=1091 recording stopped duration=130s
+2026-12-02T08:37:22Z INFO  [call] call=1095 ext=2131 recording started concurrent=8
+2026-12-02T08:37:55Z INFO  [call] call=1096 ext=2138 recording started concurrent=7
+2026-12-02T08:38:15Z INFO  [call] call=1097 ext=2130 recording started concurrent=6
+2026-12-02T08:38:39Z INFO  [call] call=1098 ext=2228 recording started concurrent=7
+2026-12-02T08:39:11Z INFO  [call] call=1099 ext=2223 recording started concurrent=5
+2026-12-02T08:39:25Z INFO  [call] call=1100 ext=2167 recording started concurrent=3
+2026-12-02T08:39:29Z INFO  [call] call=1097 recording stopped duration=224s
+2026-12-02T08:40:04Z INFO  [call] call=1101 ext=2170 recording started concurrent=3
+2026-12-02T08:40:24Z INFO  [call] call=1102 ext=2162 recording started concurrent=4
+2026-12-02T08:40:28Z INFO  [call] call=1099 recording stopped duration=692s
+2026-12-02T08:40:59Z INFO  [call] call=1103 ext=2132 recording started concurrent=5
+2026-12-02T08:41:14Z INFO  [call] call=1104 ext=2223 recording started concurrent=4
+2026-12-02T08:41:42Z INFO  [call] call=1105 ext=2180 recording started concurrent=6
+2026-12-02T08:41:51Z INFO  [call] call=1106 ext=2152 recording started concurrent=4
+2026-12-02T08:42:29Z INFO  [call] call=1107 ext=2146 recording started concurrent=6
+2026-12-02T08:42:48Z INFO  [call] call=1108 ext=2119 recording started concurrent=7
+2026-12-02T08:42:51Z WARN  [storage] /var/callvault/recordings at 81% (warn threshold 80%)
+2026-12-02T08:43:24Z INFO  [call] call=1109 ext=2257 recording started concurrent=8
+2026-12-02T08:44:04Z INFO  [call] call=1110 ext=2125 recording started concurrent=7
+2026-12-02T08:44:35Z INFO  [call] call=1111 ext=2218 recording started concurrent=5
+2026-12-02T08:44:51Z INFO  [call] call=1112 ext=2259 recording started concurrent=3
+2026-12-02T08:45:08Z INFO  [call] call=1113 ext=2235 recording started concurrent=3
+2026-12-02T08:45:25Z INFO  [call] call=1114 ext=2246 recording started concurrent=3
+2026-12-02T08:45:56Z INFO  [call] call=1115 ext=2192 recording started concurrent=6
+2026-12-02T08:46:19Z INFO  [call] call=1116 ext=2102 recording started concurrent=7
+2026-12-02T08:46:47Z INFO  [call] call=1117 ext=2233 recording started concurrent=5
+2026-12-02T08:46:59Z INFO  [call] call=1118 ext=2169 recording started concurrent=8
+2026-12-02T08:47:24Z INFO  [call] call=1119 ext=2208 recording started concurrent=10
+2026-12-02T08:47:52Z INFO  [call] call=1120 ext=2228 recording started concurrent=9
+2026-12-02T08:48:02Z INFO  [call] call=1121 ext=2260 recording started concurrent=8
+2026-12-02T08:48:39Z INFO  [call] call=1122 ext=2171 recording started concurrent=6
+2026-12-02T08:48:43Z INFO  [call] call=1119 recording stopped duration=526s
+2026-12-02T08:49:12Z INFO  [call] call=1123 ext=2194 recording started concurrent=9
+2026-12-02T08:49:46Z INFO  [call] call=1124 ext=2159 recording started concurrent=6
+2026-12-02T08:50:04Z INFO  [call] call=1125 ext=2223 recording started concurrent=7
+2026-12-02T08:50:14Z INFO  [call] call=1126 ext=2244 recording started concurrent=6
+2026-12-02T08:50:18Z INFO  [call] call=1123 recording stopped duration=715s
+2026-12-02T08:50:51Z INFO  [call] call=1127 ext=2116 recording started concurrent=8
+2026-12-02T08:51:13Z INFO  [call] call=1128 ext=2163 recording started concurrent=7
+2026-12-02T08:51:14Z WARN  [sip] SIP retransmission call=1128 attempt=2
+2026-12-02T08:51:39Z INFO  [call] call=1129 ext=2194 recording started concurrent=9
+2026-12-02T08:52:12Z INFO  [call] call=1130 ext=2188 recording started concurrent=10
+2026-12-02T08:52:37Z INFO  [call] call=1131 ext=2205 recording started concurrent=11
+2026-12-02T08:53:05Z INFO  [call] call=1132 ext=2110 recording started concurrent=9
+2026-12-02T08:53:17Z INFO  [call] call=1133 ext=2243 recording started concurrent=8
+2026-12-02T08:53:21Z INFO  [call] call=1130 recording stopped duration=490s
+2026-12-02T08:53:37Z INFO  [call] call=1134 ext=2254 recording started concurrent=7
+2026-12-02T08:54:12Z INFO  [call] call=1135 ext=2240 recording started concurrent=5
+2026-12-02T08:54:14Z WARN  [db] slow query 679 ms: INSERT INTO calls
+2026-12-02T08:54:22Z INFO  [call] call=1136 ext=2253 recording started concurrent=6
+2026-12-02T08:54:23Z WARN  [sip] SIP retransmission call=1136 attempt=2
+2026-12-02T08:54:32Z INFO  [call] call=1137 ext=2192 recording started concurrent=7
+2026-12-02T08:55:08Z INFO  [call] call=1138 ext=2211 recording started concurrent=8
+2026-12-02T08:55:11Z WARN  [storage] /var/callvault/recordings at 81% (warn threshold 80%)
+2026-12-02T08:55:22Z INFO  [call] call=1139 ext=2250 recording started concurrent=7
+2026-12-02T08:55:51Z INFO  [call] call=1140 ext=2113 recording started concurrent=8
+2026-12-02T08:56:15Z INFO  [call] call=1141 ext=2154 recording started concurrent=5
+2026-12-02T08:56:47Z INFO  [call] call=1142 ext=2101 recording started concurrent=8
+2026-12-02T08:57:07Z INFO  [call] call=1143 ext=2227 recording started concurrent=7
+2026-12-02T08:57:27Z INFO  [call] call=1144 ext=2101 recording started concurrent=10
+2026-12-02T08:58:01Z INFO  [call] call=1145 ext=2127 recording started concurrent=7
+2026-12-02T08:58:28Z INFO  [call] call=1146 ext=2218 recording started concurrent=8
+2026-12-02T08:58:48Z INFO  [call] call=1147 ext=2260 recording started concurrent=6
+2026-12-02T08:59:03Z INFO  [call] call=1148 ext=2105 recording started concurrent=7
+2026-12-02T08:59:36Z INFO  [call] call=1149 ext=2118 recording started concurrent=8
+2026-12-02T08:59:51Z INFO  [call] call=1150 ext=2184 recording started concurrent=5
+2026-12-02T08:59:55Z INFO  [call] call=1147 recording stopped duration=656s
+2026-12-02T09:00:18Z INFO  [call] call=1151 ext=2107 recording started concurrent=4
+2026-12-02T09:00:45Z INFO  [call] call=1152 ext=2209 recording started concurrent=7
+2026-12-02T09:00:55Z INFO  [call] call=1153 ext=2168 recording started concurrent=8
+2026-12-02T09:01:31Z INFO  [call] call=1154 ext=2249 recording started concurrent=7
+2026-12-02T09:01:35Z INFO  [call] call=1151 recording stopped duration=678s
+2026-12-02T09:01:45Z INFO  [call] call=1155 ext=2205 recording started concurrent=6
+2026-12-02T09:01:47Z WARN  [db] slow query 647 ms: INSERT INTO calls
+2026-12-02T09:01:56Z INFO  [call] call=1156 ext=2152 recording started concurrent=7
+2026-12-02T09:02:16Z INFO  [call] call=1157 ext=2128 recording started concurrent=5
+2026-12-02T09:02:43Z INFO  [call] call=1158 ext=2232 recording started concurrent=3
+2026-12-02T09:03:01Z INFO  [call] call=1159 ext=2108 recording started concurrent=4
+2026-12-02T09:03:05Z INFO  [call] call=1156 recording stopped duration=625s
+2026-12-02T09:03:20Z INFO  [call] call=1160 ext=2130 recording started concurrent=6
+2026-12-02T09:03:23Z WARN  [storage] /var/callvault/recordings at 81% (warn threshold 80%)
+2026-12-02T09:03:35Z INFO  [call] call=1161 ext=2134 recording started concurrent=5
+2026-12-02T09:03:59Z INFO  [call] call=1162 ext=2208 recording started concurrent=4
+2026-12-02T09:04:29Z INFO  [call] call=1163 ext=2197 recording started concurrent=3
+2026-12-02T09:05:00Z INFO  [call] call=1164 ext=2171 recording started concurrent=3
+2026-12-02T09:05:17Z INFO  [call] call=1165 ext=2105 recording started concurrent=3
+2026-12-02T09:05:36Z INFO  [call] call=1166 ext=2157 recording started concurrent=3
+2026-12-02T09:05:58Z INFO  [call] call=1167 ext=2225 recording started concurrent=4
+2026-12-02T09:06:33Z INFO  [call] call=1168 ext=2192 recording started concurrent=3
+2026-12-02T09:06:46Z INFO  [call] call=1169 ext=2113 recording started concurrent=3
+2026-12-02T09:06:57Z INFO  [call] call=1170 ext=2106 recording started concurrent=4
+2026-12-02T09:07:00Z WARN  [storage] /var/callvault/recordings at 81% (warn threshold 80%)

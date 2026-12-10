@@ -1,0 +1,557 @@
+#!/usr/bin/env python3
+"""model-bench: run the same fixed tests against different AI models and compare them.
+
+    model-bench run MODEL [MODEL ...]   launch each model headless on every test
+    model-bench next --model LABEL      in-session mode: the calling agent takes the tests itself
+    model-bench report [--run ID]       rebuild the comparison report
+    model-bench list                    show the tests, the launchers and the runs so far
+
+A MODEL is `launcher:model` (for example `claude:haiku`, `grok:gemini-4-neon`) or a
+bare name whose launcher is guessed from its prefix. Results are appended to
+~/.local/share/model-bench/results.jsonl (override with MODEL_BENCH_HOME), so runs
+made on different days and from different agents land in the same report.
+"""
+import argparse
+import concurrent.futures
+import datetime as dt
+import glob
+import importlib.util
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+sys.dont_write_bytecode = True  # keep __pycache__ out of the skill directory
+TESTS_DIR = Path(__file__).resolve().parent.parent / "tests"
+STORE = Path(os.environ.get("MODEL_BENCH_HOME", "~/.local/share/model-bench")).expanduser()
+RESULTS = STORE / "results.jsonl"
+
+
+# ---------- launchers ----------
+
+def claude_cmd(binary, model, ws, prompt):
+    argv = [binary, "-p", "--output-format", "json", "--safe-mode", "--no-session-persistence",
+            "--permission-mode", "acceptEdits",
+            "--allowedTools", "Read,Glob,Grep,Edit,Write,Bash(python3 *),Bash(ls *),Bash(cat *),Bash(bash -n *)"]
+    return argv + (["--model", model] if model else []), prompt
+
+
+def claude_parse(out):
+    data = json.loads(out)
+    data = data[-1] if isinstance(data, list) else data
+    use = data.get("usage") or {}
+    return {
+        "final": data.get("result") or "",
+        "model": ", ".join(data.get("modelUsage") or {}),
+        "input": use.get("input_tokens", 0) + use.get("cache_creation_input_tokens", 0),
+        "cached": use.get("cache_read_input_tokens", 0),
+        "output": use.get("output_tokens", 0),
+        "cost": data.get("total_cost_usd"),
+        "turns": data.get("num_turns"),
+        "error": bool(data.get("is_error")),
+    }
+
+
+def codex_home(ws):
+    """A Codex home with the user's sign-in and model choice but none of their instructions or plugins."""
+    real = Path(os.environ.get("CODEX_HOME", "~/.codex")).expanduser()
+    home = Path(ws).parent / f"{Path(ws).name}.codex-home"
+    home.mkdir(exist_ok=True)
+    if (real / "auth.json").exists() and not (home / "auth.json").exists():
+        (home / "auth.json").symlink_to(real / "auth.json")
+    keep = []
+    if (real / "config.toml").exists():
+        for line in (real / "config.toml").read_text().splitlines():
+            if line.startswith("["):
+                break
+            if re.match(r"(model|model_reasoning_effort)\s*=", line):
+                keep.append(line)
+    (home / "config.toml").write_text("\n".join(keep) + "\n")
+    return home
+
+
+def codex_cmd(binary, model, ws, prompt):
+    argv = [binary, "exec", "--json", "--skip-git-repo-check", "--ephemeral",
+            "-s", "workspace-write", "-C", str(ws)]
+    return argv + (["-m", model] if model else []) + ["-"], prompt, {"CODEX_HOME": str(codex_home(ws))}
+
+
+def codex_parse(out):
+    res = {"final": "", "input": 0, "cached": 0, "output": 0, "turns": 0, "cost": None, "model": "", "error": False}
+    for line in out.splitlines():
+        try:
+            event = json.loads(line)
+        except ValueError:
+            continue
+        item = event.get("item") or {}
+        if event.get("type") == "item.completed":
+            if item.get("type") == "agent_message":
+                res["final"] = item.get("text", "")
+            elif item.get("type") != "reasoning":
+                res["turns"] += 1
+        elif event.get("type") == "turn.completed":
+            use = event.get("usage") or {}
+            cached = use.get("cached_input_tokens", 0)
+            res["input"] += use.get("input_tokens", 0) - cached
+            res["cached"] += cached
+            res["output"] += use.get("output_tokens", 0)
+        elif event.get("type") in ("error", "turn.failed"):
+            res["error"] = event.get("message") or (event.get("error") or {}).get("message") or True
+    return res
+
+
+def grok_cmd(binary, model, ws, prompt):
+    argv = [binary, "--output-format", "json", "--cwd", str(ws), "--always-approve", "--no-memory",
+            "--no-subagents", "--disable-web-search"]
+    return argv + (["-m", model] if model else []) + ["-p", prompt], None
+
+
+def grok_parse(out):
+    data = json.loads(out)
+    use = data.get("usage") or {}
+    return {
+        "final": data.get("result") or data.get("text") or "",
+        "model": ", ".join(data.get("modelUsage") or {}),
+        "input": use.get("input_tokens", 0) + use.get("cache_creation_input_tokens", 0),
+        "cached": use.get("cache_read_input_tokens", 0),
+        "output": use.get("output_tokens", 0),
+        "cost": None,
+        "turns": data.get("num_turns"),
+        "error": bool(data.get("is_error")),
+    }
+
+
+def gemini_cmd(binary, model, ws, prompt):
+    # Written from the Gemini CLI documentation; not yet run on this machine.
+    argv = [binary, "--output-format", "json", "--approval-mode", "auto_edit"]
+    return argv + (["-m", model] if model else []) + ["-p", prompt], None
+
+
+def gemini_parse(out):
+    data = json.loads(out)
+    res = {"final": data.get("response") or "", "input": 0, "cached": 0, "output": 0, "cost": None,
+           "turns": None, "error": bool(data.get("error"))}
+    models = (data.get("stats") or {}).get("models") or {}
+    res["model"] = ", ".join(models)
+    for entry in models.values():
+        tok = entry.get("tokens") or {}
+        res["cached"] += tok.get("cached", 0)
+        res["input"] += tok.get("prompt", 0) - tok.get("cached", 0)
+        res["output"] += tok.get("candidates", 0) + tok.get("thoughts", 0)
+    return res
+
+
+LAUNCHERS = {
+    "claude": (claude_cmd, claude_parse),
+    "codex": (codex_cmd, codex_parse),
+    "grok": (grok_cmd, grok_parse),
+    "gemini": (gemini_cmd, gemini_parse),
+}
+ALIASES = {"fable": "claude:claude-fable-5-2", "gpt-6": "codex:default", "grok": "grok:default"}
+
+
+def find_bin(name):
+    """Find a CLI on PATH, skipping terminal shims that wrap it for interactive use."""
+    dirs = [d for d in os.environ.get("PATH", "").split(os.pathsep) if "cmux" not in d.lower()]
+    return shutil.which(name, path=os.pathsep.join(dirs))
+
+
+def resolve(spec):
+    """Turn a model argument into (launcher, model or None for the CLI's default)."""
+    spec = ALIASES.get(spec.lower(), spec)
+    if ":" in spec:
+        launcher, model = spec.split(":", 1)
+    else:
+        low = spec.lower()
+        if low.startswith(("claude", "haiku", "sonnet", "opus")):
+            launcher = "claude"
+        elif low.startswith(("gpt", "codex", "o3", "o4")):
+            launcher = "codex"
+        elif low.startswith("gemini"):
+            launcher = "gemini" if find_bin("gemini") else "grok"
+        elif low.startswith("grok"):
+            launcher = "grok"
+        else:
+            sys.exit(f"model-bench: can't tell which CLI runs {spec!r}; write it as launcher:model "
+                     f"(launchers: {', '.join(LAUNCHERS)})")
+        model = spec
+    if launcher not in LAUNCHERS:
+        sys.exit(f"model-bench: unknown launcher {launcher!r} (launchers: {', '.join(LAUNCHERS)})")
+    return launcher, (None if model == "default" else model)
+
+
+def child_env():
+    """The environment for a launched CLI, without the calling agent's session variables."""
+    drop = ("CLAUDE", "CMUX_", "CODEX_", "AI_AGENT", "DOCKET_")
+    return {k: v for k, v in os.environ.items() if not k.startswith(drop)}
+
+
+# ---------- tests and grading ----------
+
+def test_names(selected=None):
+    names = sorted(p.name for p in TESTS_DIR.iterdir() if (p / "prompt.md").exists())
+    if selected:
+        unknown = [t for t in selected if t not in names]
+        if unknown:
+            sys.exit(f"model-bench: unknown test {', '.join(unknown)} (tests: {', '.join(names)})")
+        names = [t for t in names if t in selected]
+    return names
+
+
+def grade(test, ws, final):
+    test_dir = TESTS_DIR / test
+    spec = importlib.util.spec_from_file_location(f"check_{test.replace('-', '_')}", test_dir / "check.py")
+    module = importlib.util.module_from_spec(spec)
+    try:
+        spec.loader.exec_module(module)
+        return module.check(Path(ws), test_dir, final)
+    except Exception as exc:  # a grader must never take the run down with it
+        return [{"name": "grader ran", "ok": False, "detail": f"{type(exc).__name__}: {exc}"}]
+
+
+def slug(text):
+    return re.sub(r"[^A-Za-z0-9._-]+", "-", text).strip("-")
+
+
+def new_run_id():
+    return dt.datetime.now().strftime("%Y%m%d-%H%M%S")
+
+
+def record(row):
+    STORE.mkdir(parents=True, exist_ok=True)
+    with RESULTS.open("a") as fh:
+        fh.write(json.dumps(row) + "\n")
+
+
+def load_rows():
+    if not RESULTS.exists():
+        return []
+    return [json.loads(line) for line in RESULTS.read_text().splitlines() if line.strip()]
+
+
+def finish_row(row, ws, final):
+    checks = grade(row["test"], ws, final)
+    row.update(checks=checks, passed=sum(1 for c in checks if c["ok"]), total=len(checks), workspace=str(ws))
+    (Path(ws).parent / f"{row['test']}.final.md").write_text(final or "")
+    record(row)
+    return row
+
+
+# ---------- launched mode ----------
+
+def run_one(spec, test, run_id, timeout):
+    launcher, model = resolve(spec)
+    label = f"{launcher}:{model or 'default'}"
+    base = STORE / "runs" / run_id / slug(label)
+    ws = base / test
+    shutil.copytree(TESTS_DIR / test / "workspace", ws)
+    row = {"run": run_id, "when": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
+           "mode": "launched", "label": label, "test": test, "status": "ok"}
+    binary = find_bin(launcher)
+    if not binary:
+        row.update(status=f"skipped: {launcher} CLI not installed", seconds=0, checks=[], passed=0, total=0)
+        record(row)
+        return row
+    build, parse = LAUNCHERS[launcher]
+    argv, stdin, *extra = build(binary, model, ws, (TESTS_DIR / test / "prompt.md").read_text())
+    env = {**child_env(), **(extra[0] if extra else {})}
+    start = time.monotonic()
+    try:
+        proc = subprocess.run(argv, input=stdin or "", cwd=ws, env=env, capture_output=True,
+                              text=True, timeout=timeout)
+        out, err, code = proc.stdout, proc.stderr, proc.returncode
+    except subprocess.TimeoutExpired as exc:
+        out = exc.stdout.decode(errors="replace") if isinstance(exc.stdout, bytes) else (exc.stdout or "")
+        err, code = f"timed out after {timeout} s", None
+        row["status"] = f"timed out after {timeout} s"
+    row["seconds"] = round(time.monotonic() - start, 1)
+    (base / f"{test}.raw.out").write_text(out)
+    (base / f"{test}.raw.err").write_text(err)
+    parsed = {}
+    try:
+        parsed = parse(out)
+    except (ValueError, AttributeError, TypeError):
+        if row["status"] == "ok":
+            row["status"] = "error: output wasn't the expected JSON"
+    if row["status"] == "ok" and (code != 0 or parsed.get("error")):
+        reason = parsed.get("error")
+        row["status"] = f"error: {reason[:160]}" if isinstance(reason, str) else f"error: exit code {code}"
+    for key in ("input", "cached", "output", "cost", "turns"):
+        row[key] = parsed.get(key)
+    row["reported_model"] = parsed.get("model") or ""
+    return finish_row(row, ws, parsed.get("final", ""))
+
+
+def cmd_run(args):
+    tests = test_names(args.tests)
+    for spec in args.models:
+        resolve(spec)
+    run_id = new_run_id()
+
+    def one_model(spec):
+        rows = []
+        for test in tests:
+            row = run_one(spec, test, run_id, args.timeout)
+            print(f"  {row['label']:<28} {test:<16} {row['passed']}/{row['total']} checks  "
+                  f"{row['seconds']:>6} s  {row['status']}", file=sys.stderr, flush=True)
+            rows.append(row)
+        return rows
+
+    print(f"run {run_id}: {len(args.models)} model(s) x {len(tests)} test(s)", file=sys.stderr)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as pool:
+        rows = [row for batch in pool.map(one_model, args.models) for row in batch]
+    finish_run(run_id, rows)
+
+
+def finish_run(run_id, rows):
+    run_report = STORE / "runs" / run_id / "report.md"
+    run_report.write_text(render(rows, f"Model benchmark run {run_id}"))
+    write_overall()
+    print(summary_table(rows))
+    print(f"\nThis run:  {run_report}\nAll runs:  {STORE / 'report.md'}")
+
+
+# ---------- in-session mode ----------
+
+def session_key():
+    return slug(os.environ.get("CODEX_THREAD_ID") or os.environ.get("CLAUDE_CODE_SESSION_ID") or "default")
+
+
+def transcript_entries(pattern, start_iso, end_iso):
+    """Yield the JSON lines of the first file matching pattern whose timestamp is in the window."""
+    paths = glob.glob(pattern, recursive=True)
+    if not paths:
+        return
+    start, end = dt.datetime.fromisoformat(start_iso), dt.datetime.fromisoformat(end_iso)
+    for line in Path(paths[0]).read_text(errors="replace").splitlines():
+        try:
+            entry = json.loads(line)
+            when = dt.datetime.fromisoformat(entry["timestamp"].replace("Z", "+00:00"))
+        except (ValueError, KeyError, TypeError, AttributeError):
+            continue
+        if start <= when <= end:
+            yield entry
+
+
+def session_usage(start_iso, end_iso):
+    """Token use of the calling session between two times, when its transcript can be found."""
+    home = Path.home()
+    if os.environ.get("CODEX_THREAD_ID"):
+        codex = Path(os.environ.get("CODEX_HOME", home / ".codex"))
+        pattern = str(codex / "sessions" / "**" / f"rollout-*{os.environ['CODEX_THREAD_ID']}.jsonl")
+        uses = [((e.get("payload") or {}).get("info") or {}).get("last_token_usage")
+                for e in transcript_entries(pattern, start_iso, end_iso)
+                if isinstance(e.get("payload"), dict) and e["payload"].get("type") == "token_count"]
+        uses = [u for u in uses if u]
+        if not uses:
+            return {}
+        cached = sum(u.get("cached_input_tokens", 0) for u in uses)
+        return {"input": sum(u.get("input_tokens", 0) for u in uses) - cached, "cached": cached,
+                "output": sum(u.get("output_tokens", 0) for u in uses), "turns": len(uses)}
+    if os.environ.get("CLAUDE_CODE_SESSION_ID"):
+        pattern = str(home / ".claude" / "projects" / "*" / f"{os.environ['CLAUDE_CODE_SESSION_ID']}.jsonl")
+        seen = {}
+        for entry in transcript_entries(pattern, start_iso, end_iso):
+            message = entry.get("message")
+            if entry.get("type") == "assistant" and isinstance(message, dict) and message.get("usage"):
+                seen[message.get("id") or len(seen)] = message["usage"]
+        if not seen:
+            return {}
+        return {
+            "input": sum(u.get("input_tokens", 0) + u.get("cache_creation_input_tokens", 0) for u in seen.values()),
+            "cached": sum(u.get("cache_read_input_tokens", 0) for u in seen.values()),
+            "output": sum(u.get("output_tokens", 0) for u in seen.values()),
+            "turns": len(seen),
+        }
+    return {}
+
+
+def cmd_next(args):
+    STORE.mkdir(parents=True, exist_ok=True)
+    state_file = STORE / f"session-{session_key()}.json"
+    now = dt.datetime.now().astimezone()
+    if state_file.exists() and not args.restart:
+        state = json.loads(state_file.read_text())
+    else:
+        if not args.model:
+            sys.exit("model-bench: start an in-session run with --model LABEL, the name of the model you are")
+        state = {"run": new_run_id(), "label": f"session:{args.model}", "todo": test_names(args.tests),
+                 "current": None, "count": 0}
+        state["count"] = len(state["todo"])
+    current = state.get("current")
+    if current:
+        seconds = round((now - dt.datetime.fromisoformat(current["start"])).total_seconds(), 1)
+        row = {"run": state["run"], "when": now.isoformat(timespec="seconds"), "mode": "in-session",
+               "label": state["label"], "test": current["test"], "status": "ok", "seconds": seconds,
+               "input": None, "cached": None, "output": None, "cost": None, "turns": None, "reported_model": ""}
+        row.update(session_usage(current["start"], now.isoformat()))
+        row = finish_row(row, current["ws"], "")
+        print(f"Recorded {current['test']}: {seconds} s.\n")
+    if state["todo"]:
+        test = state["todo"].pop(0)
+        ws = STORE / "runs" / state["run"] / slug(state["label"]) / test
+        shutil.copytree(TESTS_DIR / test / "workspace", ws)
+        prompt = (TESTS_DIR / test / "prompt.md").read_text()
+        # The clock starts when this command returns, so stamp the start last.
+        state["current"] = {"test": test, "ws": str(ws), "start": dt.datetime.now().astimezone().isoformat()}
+        state_file.write_text(json.dumps(state))
+        print(f"TEST {state['count'] - len(state['todo'])} of {state['count']}: {test}\n"
+              f"Work in this directory and nowhere else: {ws}\n"
+              f"Do the task below yourself, now, without subagents and without asking the user anything.\n"
+              f"As soon as it is done, run `model-bench next` again; the time until then is measured.\n"
+              f"\n--- TASK ---\n{prompt}")
+        return
+    state_file.unlink(missing_ok=True)
+    rows = [r for r in load_rows() if r["run"] == state["run"]]
+    print("All tests are done and graded.\n")
+    finish_run(state["run"], rows)
+
+
+# ---------- report ----------
+
+def num(value):
+    return "n/a" if value is None else f"{value:,}"
+
+
+def secs(value):
+    return "n/a" if value is None else (f"{value:.0f} s" if value < 120 else f"{value / 60:.1f} min")
+
+
+def money(value):
+    return "n/a" if value is None else f"${value:.3f}"
+
+
+def add(values):
+    values = [v for v in values if v is not None]
+    return sum(values) if values else None
+
+
+def summary_table(rows):
+    tests = sorted({r["test"] for r in rows})
+    lines = ["| Model | Mode | " + " | ".join(tests) + " | Checks | Time | Input | Cached | Output | Cost |",
+             "|---|---|" + "---|" * len(tests) + "---|---|---|---|---|---|"]
+    for label in sorted({r["label"] for r in rows}):
+        mine = [r for r in rows if r["label"] == label]
+        by_test = {r["test"]: r for r in mine}
+        cells = []
+        for t in tests:
+            r = by_test.get(t)
+            cells.append("not run" if not r else f"{r['passed']}/{r['total']}" if r["status"] == "ok"
+                         else f"{r['passed']}/{r['total']} ({r['status'].split(':')[0]})")
+        lines.append(f"| {label} | {mine[0]['mode']} | " + " | ".join(cells) +
+                     f" | {sum(r['passed'] for r in mine)}/{sum(r['total'] for r in mine)}"
+                     f" | {secs(add(r.get('seconds') for r in mine))} | {num(add(r.get('input') for r in mine))}"
+                     f" | {num(add(r.get('cached') for r in mine))} | {num(add(r.get('output') for r in mine))}"
+                     f" | {money(add(r.get('cost') for r in mine))} |")
+    return "\n".join(lines)
+
+
+def deliverables(test):
+    path = TESTS_DIR / test / "deliverables.txt"
+    return path.read_text().split() if path.exists() else []
+
+
+def render(rows, title):
+    out = [f"# {title}", "",
+           f"Written {dt.datetime.now().strftime('%Y-%m-%d %H:%M')}. Checks are automatic and coarse: "
+           "read the outputs below before you trust a ranking. Input counts uncached and cache-write tokens; "
+           "cached counts cache reads. Cost is shown only when the CLI reports it.", "",
+           "## Summary", "", summary_table(rows), ""]
+    for test in sorted({r["test"] for r in rows}):
+        mine = sorted((r for r in rows if r["test"] == test), key=lambda r: r["label"])
+        out += [f"## {test}", "", "| Model | Checks | Time | Input | Cached | Output | Turns | Cost | Status | Run |",
+                "|---|---|---|---|---|---|---|---|---|---|"]
+        for r in mine:
+            out.append(f"| {r['label']} | {r['passed']}/{r['total']} | {secs(r.get('seconds'))} | {num(r.get('input'))}"
+                       f" | {num(r.get('cached'))} | {num(r.get('output'))} | {num(r.get('turns'))}"
+                       f" | {money(r.get('cost'))} | {r['status']} | {r['run']} |")
+        out.append("")
+        for r in mine:
+            failed = [c["name"] + (f" ({c['detail']})" if c.get("detail") else "") for c in r["checks"] if not c["ok"]]
+            out.append(f"- **{r['label']}** failed checks: {'; '.join(failed) if failed else 'none'}")
+        out.append("")
+        for r in mine:
+            for name in deliverables(test):
+                path = Path(r.get("workspace", "")) / name
+                if r.get("workspace") and path.is_file():
+                    body = path.read_text(errors="replace").replace("</details>", "")
+                    fence = "" if name.endswith(".md") else "```"
+                    out += [f"<details><summary>{r['label']}: {name}</summary>", "", fence, body.rstrip(), fence, "",
+                            "</details>", ""]
+    return "\n".join(out) + "\n"
+
+
+def write_overall():
+    latest = {}
+    for row in load_rows():
+        latest[(row["label"], row["test"])] = row
+    (STORE / "report.md").write_text(render(list(latest.values()), "Model benchmark: latest result per model"))
+
+
+def cmd_report(args):
+    rows = load_rows()
+    if args.run:
+        rows = [r for r in rows if r["run"] == args.run]
+        if not rows:
+            sys.exit(f"model-bench: no results for run {args.run}")
+        path = STORE / "runs" / args.run / "report.md"
+        path.write_text(render(rows, f"Model benchmark run {args.run}"))
+    else:
+        if not rows:
+            sys.exit("model-bench: no results yet")
+        write_overall()
+        path = STORE / "report.md"
+        latest = {}
+        for row in rows:
+            latest[(row["label"], row["test"])] = row
+        rows = list(latest.values())
+    print(summary_table(rows))
+    print(f"\nReport: {path}")
+
+
+def cmd_list(args):
+    print("Tests:")
+    for name in test_names():
+        print(f"  {name}")
+    print("Launchers:")
+    for name in LAUNCHERS:
+        print(f"  {name:<8} {find_bin(name) or 'not installed'}")
+    print("Aliases:")
+    for name, target in ALIASES.items():
+        print(f"  {name:<8} {target}")
+    runs = {}
+    for row in load_rows():
+        runs.setdefault(row["run"], set()).add(row["label"])
+    print("Runs:")
+    for run, labels in sorted(runs.items()):
+        print(f"  {run}  {', '.join(sorted(labels))}")
+
+
+def main():
+    parser = argparse.ArgumentParser(prog="model-bench", description=__doc__.split("\n\n")[0])
+    sub = parser.add_subparsers(dest="command", required=True)
+    run = sub.add_parser("run", help="launch each model headless on every test")
+    run.add_argument("models", nargs="+", metavar="MODEL")
+    run.add_argument("--tests", nargs="+", metavar="TEST")
+    run.add_argument("--timeout", type=int, default=900, help="seconds allowed per test (default 900)")
+    run.add_argument("--jobs", type=int, default=4, help="models to run at the same time (default 4)")
+    run.set_defaults(func=cmd_run)
+    nxt = sub.add_parser("next", help="in-session mode: grade the test just done and hand out the next one")
+    nxt.add_argument("--model", help="name of the model taking the tests (needed on the first call)")
+    nxt.add_argument("--tests", nargs="+", metavar="TEST")
+    nxt.add_argument("--restart", action="store_true", help="drop an unfinished in-session run and start over")
+    nxt.set_defaults(func=cmd_next)
+    rep = sub.add_parser("report", help="rebuild the comparison report")
+    rep.add_argument("--run", help="only this run")
+    rep.set_defaults(func=cmd_report)
+    sub.add_parser("list", help="show tests, launchers and runs").set_defaults(func=cmd_list)
+    args = parser.parse_args()
+    args.func(args)
+
+
+if __name__ == "__main__":
+    main()
