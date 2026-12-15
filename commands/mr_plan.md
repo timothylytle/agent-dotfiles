@@ -64,7 +64,7 @@ The `plan.md` must include (in order):
    - Do not draft the next section or write files until the user answers.
 5) Phase approval workflow:
    - Present a phase summary and ask for approval/corrections.
-   - If approved, write the phase plan file and notify the user with the specific path.
+   - If approved, write the phase plan file, add its Docket subtask (see "Docket subtasks" below), and notify the user with the specific path.
    - STOP and wait for the user to review the detailed phase doc and give the green-light before moving to the next phase.
 6) After user approves phases:
    - Keep `plan.md` in sync with phase docs (SDD, testing architecture, edge cases, and phase summaries).
@@ -72,6 +72,12 @@ The `plan.md` must include (in order):
    - write/update `plan.md` (next to `spec.md`)
    - write each `plan_phase_<N>.md`
    - ensure `plan.md` references each phase doc using relative markdown links
+
+## Docket subtasks (when a Docket task tracks the work)
+If a Docket task tracks this work, add one Docket subtask for each phase. Find the task the way the `docket-log` skill does (a task ID from the user, the task you're logging to, or `docket tasks --q`). If no Docket task tracks the work, skip this section.
+- After you write each `plan_phase_<N>.md`, add a checklist item named after its `plan.md` header, without the status: `docket subtask <TASK_ID> "Phase N. <Name>"`.
+- First run `docket subtasks <TASK_ID>`. If an item for that phase already exists, don't add another one.
+- If the user renames, splits or drops a phase, tell them the Docket subtasks no longer match and ask before you change them.
 
 ## Configuration and dependency conventions
 - When a configuration file needs changes, show the exact syntax (e.g., INI variable substitution, TOML sections)
